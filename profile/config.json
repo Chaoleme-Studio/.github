@@ -1,0 +1,93 @@
+{
+  "org": "Chaoleme-Studio",
+  "org_name": "超了么",
+  "org_badge": "超了么 · 开源组织",
+  "headline": "把日常痛点做成锋利的软件。",
+  "subline": "专注桌面效率、跨设备同步与实用小工具，写完就上，好用第一。",
+  "slogan": "「想借就借，不问就借，上来就借」",
+  "exclude_repos": [
+    ".github"
+  ],
+  "max_snake_members": 4,
+  "snake_members": [
+    "NOBB2333"
+  ],
+  "cooldown_hours": 20,
+  "tracks": [
+    {
+      "id": "desktop",
+      "title": "桌面与工作台",
+      "accent_dark": "#38BDF8",
+      "accent_light": "#0284C7",
+      "pill_bg_dark": "#0C4A6E",
+      "pill_fg_dark": "#7DD3FC",
+      "pill_bg_light": "#E0F2FE",
+      "pill_fg_light": "#0369A1",
+      "fallback_tags": ["Electron", "Vue 3", "TS"]
+    },
+    {
+      "id": "focus_sync",
+      "title": "专注与跨端同步",
+      "accent_dark": "#10B981",
+      "accent_light": "#059669",
+      "pill_bg_dark": "#064E3B",
+      "pill_fg_dark": "#6EE7B7",
+      "pill_bg_light": "#D1FAE5",
+      "pill_fg_light": "#047857",
+      "fallback_tags": ["Rust", "Go", "Kotlin"]
+    },
+    {
+      "id": "plugins",
+      "title": "设计交付插件",
+      "accent_dark": "#818CF8",
+      "accent_light": "#4F46E5",
+      "pill_bg_dark": "#312E81",
+      "pill_fg_dark": "#C7D2FE",
+      "pill_bg_light": "#E0E7FF",
+      "pill_fg_light": "#4338CA",
+      "fallback_tags": ["JavaScript", "CEP", "AI 插件"]
+    }
+  ],
+  "projects": {
+    "PM-Book": {
+      "display_name": "PM-Book",
+      "track": "desktop",
+      "subtitle": "本地优先 · 项目管理指挥台",
+      "description": "面向项目经理与管理者的本地工作台，覆盖合同与多级功能模块树、需求任务、周期会议、工时去重统计与自由报告。",
+      "tags": ["Electron", "Vue 3", "TypeScript", "SQLite"],
+      "roadmap": "持续完善合同模块树、工时分析报表与后续协作架构"
+    },
+    "quick_look_fast": {
+      "display_name": "quick_look_fast",
+      "track": "desktop",
+      "subtitle": "离线优先 · 跨平台空格预览",
+      "description": "选中文件或文件夹按空格即看、再按收起，支持拖放预览，面向 Windows / macOS / Linux 的跨平台快速预览工具。",
+      "tags": ["Electron", "TypeScript", "Swift", "C#"],
+      "roadmap": "扩大三端快捷键接入与更多文件格式的实机验证覆盖"
+    },
+    "Eyes-on-me": {
+      "display_name": "Eyes-on-me",
+      "track": "focus_sync",
+      "subtitle": "自我复盘 · 求视奸桌面分析",
+      "description": "采集前台应用、窗口与浏览器活动轨迹并持续落库，提供时间线回放、应用版图、日报生成、OCR 记忆检索与远程暂停控制。",
+      "tags": ["Rust", "Vue 3", "TypeScript", "SQLite"],
+      "roadmap": "完善采集隐私控制、应用分析图表与日报复盘闭环"
+    },
+    "ClipCascade_go": {
+      "display_name": "ClipCascade_go",
+      "track": "focus_sync",
+      "subtitle": "跨端同步 · Go 重制剪贴板",
+      "description": "跨平台跨设备剪贴板同步工具，支持文本、图片与分层文件传输、STOMP + P2P 双通道、端到端加密、局域网发现与 Android 保活。",
+      "tags": ["Go", "Kotlin", "Docker", "Web"],
+      "roadmap": "持续优化跨端同步稳定性、分层传输策略与自部署流程"
+    },
+    "adobe-illustrator-text-frame-inspector": {
+      "display_name": "Text Frame Inspector",
+      "track": "plugins",
+      "subtitle": "设计交付 · Illustrator 文本框审查插件",
+      "description": "在印刷、导出与交付前扫描文档中的所有文本框，自动识别中英文占位文案、空框、极小字号、隐藏图层、全透明及画板外对象，并在画板上绘制临时定位框一键跳转。",
+      "tags": ["JavaScript", "Adobe CEP", "AI 插件"],
+      "roadmap": "按实际交付反馈持续补充检查规则与兼容性"
+    }
+  }
+}

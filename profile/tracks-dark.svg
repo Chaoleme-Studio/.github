@@ -1,0 +1,66 @@
+<svg width="1200" height="338" viewBox="0 0 1200 338" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="tr-clip-dark-0"><rect x="48" y="108" width="354" height="190" rx="16"/></clipPath>
+    <clipPath id="tr-clip-dark-1"><rect x="423" y="108" width="354" height="190" rx="16"/></clipPath>
+    <clipPath id="tr-clip-dark-2"><rect x="798" y="108" width="354" height="190" rx="16"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="1184" height="322" rx="24" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#F0F6FC" font-size="22" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">开源项目矩阵</text>
+  <text x="48" y="82" fill="#8B949E" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">按近期代码活跃度自动排序，仅展示当前公开且未归档的仓库。</text>
+  <text x="1152" y="56" text-anchor="end" fill="#8B949E" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">最近同步：2026-12-23</text>
+
+  <rect x="48" y="108" width="354" height="190" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <g clip-path="url(#tr-clip-dark-0)">
+    <rect x="48" y="108" width="354" height="4" fill="#38BDF8"/>
+  </g>
+  <rect x="70" y="128" width="76" height="22" rx="11" fill="#0C4A6E" fill-opacity="0.72" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="108" y="143" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">2 个项目</text>
+  <text x="380" y="143" text-anchor="end" fill="#8B949E" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">01</text>
+  <text x="70" y="180" fill="#F0F6FC" font-size="18.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">桌面与工作台</text>
+  <text x="70" y="208" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">PM-Book</text>
+  <text x="380" y="208" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">v1.1.0 · 12-21</text>
+  <text x="70" y="236" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">quick_look_fast</text>
+  <text x="380" y="236" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">v1.3.1 · 12-20</text>
+  <rect x="70" y="256" width="75" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="107.5" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Electron</text>
+  <rect x="153" y="256" width="54" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="180.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Vue 3</text>
+  <rect x="215" y="256" width="90" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="260.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">TypeScript</text>
+  <rect x="423" y="108" width="354" height="190" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <g clip-path="url(#tr-clip-dark-1)">
+    <rect x="423" y="108" width="354" height="4" fill="#10B981"/>
+  </g>
+  <rect x="445" y="128" width="76" height="22" rx="11" fill="#064E3B" fill-opacity="0.72" stroke="#10B981" stroke-width="0.8"/>
+  <text x="483" y="143" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">2 个项目</text>
+  <text x="755" y="143" text-anchor="end" fill="#8B949E" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">02</text>
+  <text x="445" y="180" fill="#F0F6FC" font-size="18.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">专注与跨端同步</text>
+  <text x="445" y="208" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">Eyes-on-me</text>
+  <text x="755" y="208" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">11-10</text>
+  <text x="445" y="236" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">ClipCascade_go</text>
+  <text x="755" y="236" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">v2.9 · 11-10</text>
+  <rect x="445" y="256" width="46" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="468.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Rust</text>
+  <rect x="499" y="256" width="54" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="526.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Vue 3</text>
+  <rect x="561" y="256" width="90" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="606.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">TypeScript</text>
+  <rect x="798" y="108" width="354" height="190" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <g clip-path="url(#tr-clip-dark-2)">
+    <rect x="798" y="108" width="354" height="4" fill="#818CF8"/>
+  </g>
+  <rect x="820" y="128" width="76" height="22" rx="11" fill="#312E81" fill-opacity="0.72" stroke="#818CF8" stroke-width="0.8"/>
+  <text x="858" y="143" text-anchor="middle" fill="#C7D2FE" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">1 个项目</text>
+  <text x="1130" y="143" text-anchor="end" fill="#8B949E" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">03</text>
+  <text x="820" y="180" fill="#F0F6FC" font-size="18.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">设计交付插件</text>
+  <text x="820" y="208" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">Text Frame Inspector</text>
+  <text x="1130" y="208" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">11-06</text>
+  <text x="820" y="236" fill="#8B949E" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">设计交付 · Illustrator 文本框审查插件</text>
+  <rect x="820" y="256" width="90" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="865.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">JavaScript</text>
+  <rect x="918" y="256" width="82" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="959.0" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Adobe CEP</text>
+  <rect x="1008" y="256" width="65" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="1040.5" y="272" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">AI 插件</text>
+</svg>

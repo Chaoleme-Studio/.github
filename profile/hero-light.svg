@@ -1,0 +1,76 @@
+<svg width="1200" height="384" viewBox="0 0 1200 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1200" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="accent-light" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="48%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <radialGradient id="g1-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 70) rotate(140) scale(460 280)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 340) rotate(-18) scale(420 260)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-light" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#64748B" fill-opacity="0.16"/>
+    </pattern>
+    <clipPath id="hero-clip-light">
+      <rect x="8" y="8" width="1184" height="368" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#hero-clip-light)">
+    <rect x="8" y="8" width="1184" height="368" fill="url(#bg-light)"/>
+    <rect x="8" y="8" width="1184" height="368" fill="url(#dots-light)"/>
+    <rect x="8" y="8" width="1184" height="368" fill="url(#g1-light)"/>
+    <rect x="8" y="8" width="1184" height="368" fill="url(#g2-light)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#accent-light)"/>
+    <circle cx="1096" cy="112" r="118" stroke="#0284C7" stroke-opacity="0.13" stroke-width="1"/>
+    <circle cx="1096" cy="112" r="76" stroke="#059669" stroke-opacity="0.17" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="1096" cy="112" r="6" fill="#059669" fill-opacity="0.72"/>
+    <circle cx="1042" cy="58" r="3" fill="#0284C7" fill-opacity="0.72"/>
+    <circle cx="1150" cy="158" r="3" fill="#4F46E5" fill-opacity="0.72"/>
+  </g>
+
+  <rect x="8" y="8" width="1184" height="368" rx="24" stroke="#D0D7DE" stroke-width="1.5"/>
+
+  <rect x="48" y="42" width="186" height="32" rx="16" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+  <circle cx="68" cy="58" r="4.5" fill="#059669"/>
+  <text x="82" y="63" fill="#0F172A" font-size="13" font-weight="600" letter-spacing="0.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">超了么 · 开源组织</text>
+
+  <rect x="978" y="42" width="174" height="32" rx="16" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+  <circle cx="998" cy="58" r="4" fill="#0284C7"/>
+  <text x="1012" y="63" fill="#475569" font-size="12.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">每日最多同步一次</text>
+
+  <text x="48" y="138" fill="#0F172A" font-size="44" font-weight="800" letter-spacing="-0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">把日常痛点做成锋利的软件。</text>
+  <text x="48" y="176" fill="#475569" font-size="18" font-weight="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">专注桌面效率、跨设备同步与实用小工具，写完就上，好用第一。</text>
+  <text x="48" y="210" fill="#047857" font-size="14.5" font-weight="600" letter-spacing="0.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">「想借就借，不问就借，上来就借」  ·  务实、直接、按近期活跃排序。</text>
+
+  <rect x="48" y="242" width="264" height="102" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D0D7DE" stroke-width="1"/>
+  <text x="68" y="270" fill="#059669" font-size="12.5" font-weight="700" letter-spacing="0.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">开源项目</text>
+  <text x="68" y="308" fill="#0F172A" font-size="32" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">05</text>
+  <text x="120" y="305" fill="#334155" font-size="15" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">个</text>
+  <text x="68" y="330" fill="#64748B" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">按近期活跃度自动排序</text>
+  <rect x="328" y="242" width="264" height="102" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D0D7DE" stroke-width="1"/>
+  <text x="348" y="270" fill="#0284C7" font-size="12.5" font-weight="700" letter-spacing="0.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">发布版本</text>
+  <text x="348" y="308" fill="#0F172A" font-size="32" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">03</text>
+  <text x="400" y="305" fill="#334155" font-size="15" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">条</text>
+  <text x="348" y="330" fill="#64748B" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">v1.1.0 · v1.3.1 · v2.9</text>
+  <rect x="608" y="242" width="264" height="102" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D0D7DE" stroke-width="1"/>
+  <text x="628" y="270" fill="#4F46E5" font-size="12.5" font-weight="700" letter-spacing="0.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">累计星标</text>
+  <text x="628" y="308" fill="#0F172A" font-size="32" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">06</text>
+  <text x="680" y="305" fill="#334155" font-size="15" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">颗</text>
+  <text x="628" y="330" fill="#64748B" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">全部公开仓库合计</text>
+  <rect x="888" y="242" width="264" height="102" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#D0D7DE" stroke-width="1"/>
+  <text x="908" y="270" fill="#B45309" font-size="12.5" font-weight="700" letter-spacing="0.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">最近更新</text>
+  <text x="908" y="308" fill="#0F172A" font-size="32" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">12-21</text>
+  
+  <text x="908" y="330" fill="#64748B" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">最近活跃：PM-Book</text>
+</svg>

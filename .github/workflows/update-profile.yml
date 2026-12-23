@@ -1,0 +1,153 @@
+name: update-org-profile
+
+# 严格限频策略：
+# 1. 不监听 push 事件，彻底杜绝自触发循环
+# 2. 每天最多自动运行一次，错开整点高峰（UTC 19:37 = 北京时间 03:37）
+# 3. 通过 output 分支最后提交时间校验 20 小时冷却期，防止误点或重试导致频繁请求
+# 4. 公开仓库统计仅发起 1 次 GraphQL 查询（且强制 privacy: PUBLIC，绝不读取私有仓库）
+# 5. 维护者贪吃蛇从白名单读取并硬限制上限 4 人，顺序生成、间隔休眠
+on:
+  schedule:
+    - cron: "37 19 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "忽略 20 小时冷却期强制运行一次（慎用）"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-org-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出主分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: 检查 20 小时冷却期（零 API 消耗）
+        id: cooldown
+        env:
+          FORCE_RUN: ${{ inputs.force || false }}
+        run: |
+          if [ "$FORCE_RUN" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "手动强制运行，跳过冷却检查。"
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch --depth=1 origin output
+            LAST_TS=$(git log -1 --format=%ct origin/output)
+            NOW_TS=$(date +%s)
+            DIFF=$((NOW_TS - LAST_TS))
+            MIN_SEC=$((20 * 3600))
+            echo "距上次 output 更新已过 ${DIFF} 秒（冷却阈值 ${MIN_SEC} 秒）"
+            if [ "$DIFF" -lt "$MIN_SEC" ]; then
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              echo "仍在冷却期内，本次跳过。"
+              exit 0
+            fi
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: 读取维护者贪吃蛇名单（硬上限 4 人）
+        id: members
+        if: steps.cooldown.outputs.run == 'true'
+        run: python3 scripts/update_profile.py --list-snakes >> "$GITHUB_OUTPUT"
+
+      - name: 更新公开仓库统计与主页 SVG（单次 GraphQL 查询）
+        if: steps.cooldown.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api graphql \
+            -f org='Chaoleme-Studio' \
+            -f query='query($org: String!) { organization(login: $org) { repositories(first: 100, privacy: PUBLIC, isArchived: false, orderBy: { field: PUSHED_AT, direction: DESC }) { nodes { name description url isPrivate isArchived stargazerCount forkCount pushedAt updatedAt primaryLanguage { name } latestRelease { tagName url publishedAt } } } } }' \
+            --jq '{fetched_at: (now | todateiso8601), org: "Chaoleme-Studio", repositories: .data.organization.repositories.nodes}' \
+            > "$RUNNER_TEMP/repos.json"
+          python3 scripts/update_profile.py --data "$RUNNER_TEMP/repos.json"
+
+      - name: 仅在内容有变化时提交到主分支
+        if: steps.cooldown.outputs.run == 'true'
+        run: |
+          if git diff --quiet profile/; then
+            echo "公开项目数据与 SVG 无变化，跳过提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/README.md profile/hero-dark.svg profile/hero-light.svg profile/tracks-dark.svg profile/tracks-light.svg
+          git commit -m "chore(profile): 更新公开项目数据 [skip ci]"
+          git push origin main
+
+      # 顺序生成贪吃蛇（最多 4 人），避免并发请求
+      - name: 生成第 1 位维护者贪吃蛇
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m1 != ''
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ steps.members.outputs.m1 }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/snake-${{ steps.members.outputs.m1 }}.svg
+            dist/snake-${{ steps.members.outputs.m1 }}-dark.svg?palette=github-dark
+
+      - name: 间隔休眠
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m2 != ''
+        run: sleep 5
+
+      - name: 生成第 2 位维护者贪吃蛇
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m2 != ''
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ steps.members.outputs.m2 }}
+          outputs: |
+            dist/snake-${{ steps.members.outputs.m2 }}.svg
+            dist/snake-${{ steps.members.outputs.m2 }}-dark.svg?palette=github-dark
+
+      - name: 间隔休眠
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m3 != ''
+        run: sleep 5
+
+      - name: 生成第 3 位维护者贪吃蛇
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m3 != ''
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ steps.members.outputs.m3 }}
+          outputs: |
+            dist/snake-${{ steps.members.outputs.m3 }}.svg
+            dist/snake-${{ steps.members.outputs.m3 }}-dark.svg?palette=github-dark
+
+      - name: 间隔休眠
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m4 != ''
+        run: sleep 5
+
+      - name: 生成第 4 位维护者贪吃蛇
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.m4 != ''
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ steps.members.outputs.m4 }}
+          outputs: |
+            dist/snake-${{ steps.members.outputs.m4 }}.svg
+            dist/snake-${{ steps.members.outputs.m4 }}-dark.svg?palette=github-dark
+
+      - name: 推送贪吃蛇 SVG 到 output 分支
+        if: steps.cooldown.outputs.run == 'true' && steps.members.outputs.count != '0'
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+          commit_message: "chore(snake): 每日更新贡献贪吃蛇 [skip ci]"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
