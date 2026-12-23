@@ -1,9 +1,9 @@
 <!-- AUTO-HERO:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-d568a940.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./hero-light-0e6d2234.svg" />
-    <img alt="超了么工作室" src="./hero-light-0e6d2234.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-c1e01639.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./hero-light-9cbea303.svg" />
+    <img alt="抄了么" src="./hero-light-9cbea303.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-HERO:END -->
@@ -13,6 +13,7 @@
   <a href="#项目">项目</a> &nbsp;·&nbsp;
   <a href="#开发计划">开发计划</a> &nbsp;·&nbsp;
   <a href="#维护者贡献">维护者贡献</a> &nbsp;·&nbsp;
+  <a href="https://www.chaoleme.cn">官网</a> &nbsp;·&nbsp;
   <a href="https://github.com/Chaoleme-Studio">组织主页</a>
 </p>
 
@@ -23,9 +24,9 @@
 <!-- AUTO-TRACKS:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-b92892cb.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-b6b85a51.svg" />
-    <img alt="超了么项目矩阵" src="./tracks-light-b6b85a51.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-93a5c84d.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-0148cb7b.svg" />
+    <img alt="抄了么项目矩阵" src="./tracks-light-0148cb7b.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-TRACKS:END -->
@@ -119,7 +120,8 @@
 
 <p align="center">
   <!-- AUTO-FOOTER-LINKS:START -->
-<a href="https://github.com/Chaoleme-Studio">组织主页</a> ·
+<a href="https://www.chaoleme.cn">官网</a> ·
+  <a href="https://github.com/Chaoleme-Studio">组织主页</a> ·
   <a href="https://github.com/Chaoleme-Studio/PM-Book">PM-Book</a> ·
   <a href="https://github.com/Chaoleme-Studio/quick_look_fast">quick_look_fast</a> ·
   <a href="https://github.com/Chaoleme-Studio/Eyes-on-me">Eyes-on-me</a> ·
@@ -129,5 +131,5 @@
 </p>
 
 <p align="right">
-  <img src="./signature-bbf23f11.svg" alt="超了么" width="180" />
+  <img src="./signature-1e81e693.svg" alt="抄了么" width="180" />
 </p>

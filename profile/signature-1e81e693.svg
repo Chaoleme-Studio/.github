@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    svg { color: #E11D60; }
+    svg { color: #C83E6B; }
     @media (prefers-color-scheme: dark) {
-      svg { color: #FF7AA8; }
+      svg { color: #F472A0; }
     }
     @keyframes draw-text {
       0%, 12% { stroke-dashoffset: 760; opacity: 0.25; }
@@ -33,14 +33,14 @@
     .tail {
       fill: none;
       stroke: currentColor;
-      stroke-width: 3;
+      stroke-width: 2.8;
       stroke-linecap: round;
       stroke-dasharray: 240;
       stroke-dashoffset: 240;
       animation: draw-tail 5s ease-in-out infinite;
     }
     .dot {
-      fill: currentColor;
+      fill: #FF9200;
       opacity: 0;
       transform-origin: center;
       animation: blink 5s ease-in-out infinite;
@@ -58,5 +58,5 @@
     Chaoleme
   </text>
   <path class="tail" d="M28 95 C112 118, 220 116, 302 86" />
-  <circle class="dot" cx="294" cy="87" r="2.8" />
+  <circle class="dot" cx="294" cy="87" r="3.4" />
 </svg>

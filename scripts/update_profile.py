@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Generate pure-Chinese GitHub org profile SVGs and README sections.
+"""Generate pure-Chinese GitHub org profile SVGs and README sections for 抄了么.
 
-Visual language: airy white editorial canvas + vibrant strawberry-berry hero card
-+ crisp color-coded elevated cards (Berry / Sky / Peach) + bottom capsule bar.
+Visual identity follows https://www.chaoleme.cn:
+- Crisp light paper canvas (#F6F8FB) with ultra-fine architectural gridlines
+- Official dark-square + orange (#FF9200) brand mark from /favicon.svg
+- Oversized watermark character 「抄」 softly tinted in rose-blush
+- Two-tone editorial headline + clean floating showcase card + 4-column bottom ledger
+- Content-hashed SVG filenames to bypass GitHub raw CDN 300s cache
 
 Safety guarantees:
 - Strictly queries PUBLIC, non-archived repositories via GraphQL (privacy: PUBLIC).
@@ -32,8 +36,8 @@ CONFIG_PATH = PROFILE_DIR / "config.json"
 README_PATH = PROFILE_DIR / "README.md"
 
 FONT_SANS = (
-    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', "
-    "'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    "Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, "
+    "'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
 )
 FONT_MONO = (
     "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif"
@@ -218,68 +222,68 @@ def truncate_text(text: str, max_units: float) -> str:
     return text
 
 
+def render_brand_logo(x: int, y: int, size: int = 34) -> str:
+    """Official 抄了么 logo mark from https://www.chaoleme.cn/favicon.svg."""
+    scale = size / 64.0
+    return (
+        f'<g transform="translate({x} {y}) scale({scale:.4f})">'
+        '<rect width="64" height="64" rx="16" fill="#111111"/>'
+        '<path d="M14 42 28 18h12L26 42H14Zm18 0 8-14h11l-8 14H32Z" fill="#FF9200"/>'
+        '<circle cx="48" cy="16" r="5" fill="#FF9200"/>'
+        "</g>"
+    )
+
+
 def render_hero_svg(
     mode: str, repos: list[dict[str, Any]], cfg: dict[str, Any], sync_date: str
 ) -> str:
     dark = mode == "dark"
     if dark:
-        outer_bg = "#0D1117"
-        outer_border = "#2E222A"
-        corner_blue = "#16243A"
-        corner_pink = "#2B1723"
-        ink_main = "#FFF5F8"
-        ink_sub = "#BFA8B4"
-        divider = "#3B2D35"
-        top_pill_bg = "#1D1720"
-        top_pill_border = "#442636"
-        top_pill_fg = "#FF8FB6"
-        hero_g0, hero_g1, hero_g2 = "#F45C8D", "#DE2969", "#C2185B"
-        hero_shadow = "#000000"
-        hero_shadow_op = "0.42"
-        panel_bg = "#191318"
-        panel_border = "#3E2633"
-        panel_pill_bg = "#351A28"
-        panel_pill_fg = "#FF99BC"
-        panel_ink = "#FFF5F8"
-        row_bg = "#231B22"
-        row_border = "#362733"
-        icon_bg = "#181217"
-        c_pink, c_blue, c_peach = "#FF7AA8", "#60A5FA", "#FDBA74"
-        row_sub = "#BFA8B4"
-        foot_pill_bg = "#2A1822"
-        foot_pill_border = "#5A2941"
-        foot_pill_fg = "#FF95BA"
-        badge_fg = "#D62462"
-        white_pill_bg = "#FFFFFF"
+        canvas_bg = "#0E1116"
+        border = "#28303B"
+        grid_color = "#FFFFFF"
+        grid_op = "0.045"
+        watermark_fg = "#F472A0"
+        watermark_op = "0.11"
+        watermark_stroke = "#F9A8C6"
+        watermark_stroke_op = "0.08"
+        ink_main = "#F3F6FA"
+        ink_sub = "#9DA7B4"
+        ink_muted = "#7D8794"
+        accent = "#F472A0"
+        accent_soft_bg = "#2C1824"
+        accent_btn_fg = "#1A0B12"
+        card_bg = "#161B22"
+        card_border = "#2B333E"
+        row_bg = "#1D232B"
+        row_border = "#2D3540"
+        header_bg = "#11151B"
+        dot_ok = "#4ADE80"
+        c_rose, c_blue, c_amber = "#F472A0", "#60A5FA", "#FFB04D"
+        ind_idle = "#303844"
     else:
-        outer_bg = "#FFFFFF"
-        outer_border = "#F2DDE5"
-        corner_blue = "#EEF5FF"
-        corner_pink = "#FFF0F5"
-        ink_main = "#261820"
-        ink_sub = "#6E5A63"
-        divider = "#E8D5DD"
-        top_pill_bg = "#FFF2F6"
-        top_pill_border = "#F9C8DA"
-        top_pill_fg = "#D62462"
-        hero_g0, hero_g1, hero_g2 = "#FF6594", "#F43F75", "#E11D60"
-        hero_shadow = "#E11D60"
-        hero_shadow_op = "0.22"
-        panel_bg = "#FFFFFF"
-        panel_border = "#FBE2EB"
-        panel_pill_bg = "#FFF0F5"
-        panel_pill_fg = "#D62462"
-        panel_ink = "#261820"
-        row_bg = "#FAF5F7"
-        row_border = "#F0E2E8"
-        icon_bg = "#FFFFFF"
-        c_pink, c_blue, c_peach = "#E11D60", "#2563EB", "#EA580C"
-        row_sub = "#6E5A63"
-        foot_pill_bg = "#FFF1F5"
-        foot_pill_border = "#F9C4D6"
-        foot_pill_fg = "#D62462"
-        badge_fg = "#E11D60"
-        white_pill_bg = "#FFFFFF"
+        canvas_bg = "#F6F8FB"
+        border = "#E1E6EE"
+        grid_color = "#18212F"
+        grid_op = "0.045"
+        watermark_fg = "#DF7C9E"
+        watermark_op = "0.13"
+        watermark_stroke = "#C83E6B"
+        watermark_stroke_op = "0.10"
+        ink_main = "#18212F"
+        ink_sub = "#5A6577"
+        ink_muted = "#7B8595"
+        accent = "#C83E6B"
+        accent_soft_bg = "#FCEEF3"
+        accent_btn_fg = "#FFFFFF"
+        card_bg = "#FFFFFF"
+        card_border = "#DFE5EE"
+        row_bg = "#F8FAFC"
+        row_border = "#E8EDF3"
+        header_bg = "#FFFFFF"
+        dot_ok = "#1B7F5C"
+        c_rose, c_blue, c_amber = "#C83E6B", "#2C6AA0", "#D97706"
+        ind_idle = "#DCE2EA"
 
     repo_count = len(repos)
     releases = [r for r in repos if r["release_tag"]]
@@ -290,151 +294,150 @@ def render_hero_svg(
     rel_summary = (
         " · ".join(r["release_tag"] for r in releases[:3])
         if releases
-        else "暂无正式发行版"
+        else "暂无发行版"
     )
-    rel_summary = truncate_text(rel_summary, 18)
+    rel_summary = truncate_text(rel_summary, 20)
     latest_sub = (
-        f"最新：{truncate_text(latest['display_name'], 10)} · {latest['date_short']}"
+        f"最新：{truncate_text(latest['display_name'], 12)} · {latest['date_short']}"
         if latest
         else "暂无近期动态"
     )
 
-    h1 = cfg.get("headline_line1", "把日常痛点")
-    h2 = cfg.get("headline_line2", "做成锋利的软件")
-    org_name = cfg.get("org_name", "超了么")
-    org_badge = cfg.get("org_badge", "超了么工作室")
-    subline = cfg.get("subline", "桌面效率 · 跨端同步 · 实用工具 · 写完就上")
-    slogan = cfg.get("slogan", "想借就借 · 不问就借")
-    footer_note = cfg.get("footer_note", "直接 · 实用 · 有活力 · 写完就上")
+    org_name = cfg.get("org_name", "抄了么")
+    org_badge = cfg.get("org_badge", "抄了么 · 独立软件工作室")
+    website_label = cfg.get("website_label", "www.chaoleme.cn")
+    h1 = cfg.get("headline_line1", "把复杂，做成")
+    h2 = cfg.get("headline_line2", "顺手的工具。")
+    d1 = cfg.get("desc_line1", "想借就借，不问就借，上来就借。")
+    d2 = cfg.get("desc_line2", "从真实工作流里找麻烦，做成克制、好用、信得过的工具。")
+    focus = cfg.get("focus_label", "桌面 · 同步 · 复盘 · 插件")
+    approach = cfg.get("approach_label", "本地优先 · 顺手直接")
+    status = cfg.get("status_label", "持续迭代中")
 
-    return f"""<svg width="1200" height="476" viewBox="0 0 1200 476" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="1200" height="500" viewBox="0 0 1200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="hero-grad-{mode}" x1="44" y1="84" x2="1156" y2="398" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{hero_g0}"/>
-      <stop offset="52%" stop-color="{hero_g1}"/>
-      <stop offset="100%" stop-color="{hero_g2}"/>
-    </linearGradient>
-    <linearGradient id="brand-icon-{mode}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FF7AA8"/>
-      <stop offset="100%" stop-color="#E11D60"/>
-    </linearGradient>
-    <clipPath id="outer-clip-{mode}">
-      <rect x="4" y="4" width="1192" height="468" rx="26"/>
+    <pattern id="grid-{mode}" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="{grid_color}" stroke-opacity="{grid_op}" stroke-width="1"/>
+    </pattern>
+    <clipPath id="hero-frame-{mode}">
+      <rect x="4" y="4" width="1192" height="492" rx="18"/>
     </clipPath>
-    <clipPath id="banner-clip-{mode}">
-      <rect x="44" y="84" width="1112" height="314" rx="28"/>
-    </clipPath>
-    <filter id="shadow-hero-{mode}" x="-4%" y="-6%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="{hero_shadow}" flood-opacity="{hero_shadow_op}"/>
-    </filter>
-    <filter id="shadow-card-{mode}" x="-8%" y="-8%" width="116%" height="124%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#3B0B20" flood-opacity="{ '0.30' if dark else '0.13' }"/>
-    </filter>
-    <filter id="shadow-soft-{mode}" x="-8%" y="-12%" width="116%" height="136%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#261820" flood-opacity="{ '0.24' if dark else '0.08' }"/>
+    <filter id="card-shadow-{mode}" x="-6%" y="-6%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#18212F" flood-opacity="{ '0.45' if dark else '0.09' }"/>
     </filter>
   </defs>
 
-  <!-- Outer airy canvas with soft peeking corner circles (PPTX Slide 1 rhythm) -->
-  <g clip-path="url(#outer-clip-{mode})">
-    <rect x="4" y="4" width="1192" height="468" fill="{outer_bg}"/>
-    <circle cx="1118" cy="36" r="186" fill="{corner_blue}"/>
-    <circle cx="1160" cy="456" r="144" fill="{corner_pink}"/>
-  </g>
-  <rect x="4" y="4" width="1192" height="468" rx="26" stroke="{outer_border}" stroke-width="1.5"/>
+  <g clip-path="url(#hero-frame-{mode})">
+    <!-- Crisp paper canvas + fine architectural grid (chaoleme.cn DNA) -->
+    <rect x="4" y="4" width="1192" height="492" fill="{canvas_bg}"/>
+    <rect x="4" y="68" width="1192" height="360" fill="url(#grid-{mode})"/>
 
-  <!-- Top bar -->
-  <rect x="48" y="29" width="30" height="30" rx="9" fill="url(#brand-icon-{mode})"/>
-  <path d="M63 35.5l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2 2.2-6z" fill="#FFFFFF"/>
-  <text x="88" y="51" fill="{ink_main}" font-size="22" font-weight="800" font-family="{FONT_SANS}">{esc(org_name)}</text>
-  <rect x="171" y="34" width="1.5" height="20" rx="0.75" fill="{divider}"/>
-  <text x="187" y="50" fill="{ink_sub}" font-size="14.5" font-weight="500" font-family="{FONT_SANS}">桌面与效率工具</text>
+    <!-- Signature oversized 「抄」 watermark (hand-copy 抄, NOT 超) -->
+    <text
+      x="828"
+      y="418"
+      text-anchor="middle"
+      fill="{watermark_fg}"
+      fill-opacity="{watermark_op}"
+      stroke="{watermark_stroke}"
+      stroke-opacity="{watermark_stroke_op}"
+      stroke-width="2"
+      font-size="470"
+      font-weight="900"
+      font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+    >抄</text>
 
-  <g filter="url(#shadow-soft-{mode})">
-    <rect x="946" y="27" width="206" height="34" rx="17" fill="{top_pill_bg}" stroke="{top_pill_border}" stroke-width="1.2"/>
-    <text x="1049" y="49" text-anchor="middle" fill="{top_pill_fg}" font-size="12.5" font-weight="700" font-family="{FONT_SANS}">活跃排序 · 每日更新一次</text>
-  </g>
+    <!-- Subtle top nav bar -->
+    <rect x="4" y="4" width="1192" height="64" fill="{header_bg}" fill-opacity="0.92"/>
+    <line x1="4" y1="68" x2="1196" y2="68" stroke="{border}" stroke-width="1"/>
 
-  <!-- Main Strawberry-Berry Hero Banner -->
-  <g filter="url(#shadow-hero-{mode})">
-    <rect x="44" y="84" width="1112" height="314" rx="28" fill="url(#hero-grad-{mode})"/>
-  </g>
-
-  <g clip-path="url(#banner-clip-{mode})">
-    <!-- Subtle diagonal editorial ribbons (PPTX Slide 1 texture) -->
-    <g transform="rotate(-14 600 240)" fill="#FFFFFF">
-      <rect x="80" y="-120" width="96" height="720" fill-opacity="0.055"/>
-      <rect x="260" y="-120" width="118" height="720" fill-opacity="0.045"/>
-      <rect x="468" y="-120" width="84" height="720" fill-opacity="0.06"/>
-      <rect x="650" y="-120" width="128" height="720" fill-opacity="0.04"/>
-    </g>
-    <!-- Layered soft translucent circles behind the floating white card -->
-    <circle cx="965" cy="182" r="218" fill="#FFFFFF" fill-opacity="0.075"/>
-    <circle cx="1012" cy="368" r="154" fill="#FFFFFF" fill-opacity="0.065"/>
+    <!-- Bottom 4-column editorial ledger bar -->
+    <rect x="4" y="428" width="1192" height="68" fill="{header_bg}" fill-opacity="0.88"/>
+    <line x1="4" y1="428" x2="1196" y2="428" stroke="{border}" stroke-width="1"/>
   </g>
 
-  <!-- Left headline block -->
-  <g filter="url(#shadow-soft-{mode})">
-    <rect x="92" y="130" width="136" height="34" rx="17" fill="{white_pill_bg}"/>
-    <text x="160" y="152" text-anchor="middle" fill="{badge_fg}" font-size="13.5" font-weight="800" letter-spacing="0.4" font-family="{FONT_SANS}">{esc(org_badge)}</text>
+  <rect x="4" y="4" width="1192" height="492" rx="18" stroke="{border}" stroke-width="1.2"/>
+
+  <!-- Official brand mark + wordmark -->
+  {render_brand_logo(48, 19, 34)}
+  <text x="94" y="36" fill="{ink_main}" font-size="18" font-weight="800" font-family="{FONT_SANS}">{esc(org_name)}</text>
+  <text x="94" y="51" fill="{ink_muted}" font-size="10.5" font-weight="600" letter-spacing="0.8" font-family="{FONT_MONO}">{esc(website_label)}</text>
+
+  <!-- Subtle top right tag -->
+  <rect x="974" y="21" width="178" height="30" rx="6" fill="none" stroke="{border}" stroke-width="1"/>
+  <circle cx="992" cy="36" r="3.5" fill="{accent}"/>
+  <text x="1004" y="40.5" fill="{ink_sub}" font-size="12" font-weight="600" font-family="{FONT_SANS}">活跃排序 · 每日更新一次</text>
+
+  <!-- Left two-tone headline block -->
+  <circle cx="52" cy="128" r="4" fill="{accent}"/>
+  <text x="64" y="132.5" fill="{accent}" font-size="12.5" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">{esc(org_badge)}</text>
+
+  <text x="48" y="206" fill="{ink_main}" font-size="58" font-weight="800" letter-spacing="-0.8" font-family="{FONT_SANS}">{esc(h1)}</text>
+  <text x="48" y="276" fill="{accent}" font-size="58" font-weight="800" letter-spacing="-0.8" font-family="{FONT_SANS}">{esc(h2)}</text>
+
+  <text x="48" y="318" fill="{ink_sub}" font-size="15.5" font-weight="500" font-family="{FONT_SANS}">{esc(d1)}</text>
+  <text x="48" y="343" fill="{ink_sub}" font-size="15.5" font-weight="400" font-family="{FONT_SANS}">{esc(d2)}</text>
+
+  <!-- Editorial rectangular action chips (matching chaoleme.cn buttons) -->
+  <rect x="48" y="366" width="166" height="38" rx="6" fill="{accent}"/>
+  <text x="131" y="390" text-anchor="middle" fill="{accent_btn_fg}" font-size="13.5" font-weight="700" font-family="{FONT_SANS}">{repo_count} 个项目 · 活跃排列</text>
+
+  <rect x="226" y="366" width="168" height="38" rx="6" fill="{card_bg}" stroke="{border}" stroke-width="1"/>
+  <text x="310" y="390" text-anchor="middle" fill="{ink_main}" font-size="13" font-weight="600" font-family="{FONT_MONO}">{esc(website_label)} ↗</text>
+
+  <!-- Right floating showcase card over the giant 「抄」 watermark -->
+  <circle cx="718" cy="128" r="3.5" fill="{accent}"/>
+  <text x="730" y="132" fill="{accent}" font-size="12" font-weight="700" letter-spacing="0.6" font-family="{FONT_SANS}">实时动态</text>
+  <text x="1152" y="132" text-anchor="end" fill="{ink_muted}" font-size="12" font-weight="600" font-family="{FONT_MONO}">{esc(sync_date)}</text>
+
+  <g filter="url(#card-shadow-{mode})">
+    <rect x="714" y="146" width="438" height="232" rx="16" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
   </g>
 
-  <text x="92" y="220" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="0.5" font-family="{FONT_SANS}">{esc(h1)}</text>
-  <text x="92" y="280" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="0.5" font-family="{FONT_SANS}">{esc(h2)}</text>
+  <!-- Card mini header -->
+  {render_brand_logo(736, 166, 26)}
+  <text x="772" y="185" fill="{ink_main}" font-size="14.5" font-weight="800" font-family="{FONT_SANS}">{esc(latest['display_name'] if latest else org_name)}</text>
+  <text x="1130" y="184" text-anchor="end" fill="{ink_muted}" font-size="11.5" font-weight="600" font-family="{FONT_SANS}">近期最活跃</text>
+  <line x1="736" y1="204" x2="1130" y2="204" stroke="{row_border}" stroke-width="1"/>
 
-  <rect x="92" y="304" width="104" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
-  <text x="92" y="346" fill="#FFFFFF" fill-opacity="0.95" font-size="17" font-weight="500" letter-spacing="0.6" font-family="{FONT_SANS}">{esc(subline)}</text>
+  <!-- 3 crisp metric rows -->
+  <rect x="736" y="218" width="394" height="42" rx="8" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
+  <rect x="736" y="226" width="3.5" height="26" rx="1.75" fill="{c_rose}"/>
+  <text x="752" y="244" fill="{c_rose}" font-size="14" font-weight="800" font-family="{FONT_SANS}">{repo_count} 个项目</text>
+  <text x="1114" y="244" text-anchor="end" fill="{ink_sub}" font-size="12" font-family="{FONT_SANS}">按最近推送自动排序</text>
 
-  <!-- Right floating summary card (PPTX Slide 1 signature) -->
-  <g filter="url(#shadow-card-{mode})">
-    <rect x="784" y="108" width="330" height="266" rx="22" fill="{panel_bg}" stroke="{panel_border}" stroke-width="1"/>
-  </g>
+  <rect x="736" y="268" width="394" height="42" rx="8" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
+  <rect x="736" y="276" width="3.5" height="26" rx="1.75" fill="{c_blue}"/>
+  <text x="752" y="294" fill="{c_blue}" font-size="14" font-weight="800" font-family="{FONT_SANS}">{release_count} 条发布线</text>
+  <text x="1114" y="294" text-anchor="end" fill="{ink_sub}" font-size="11.5" font-family="{FONT_MONO}">{esc(rel_summary)}</text>
 
-  <rect x="854" y="128" width="190" height="30" rx="15" fill="{panel_pill_bg}"/>
-  <text x="949" y="148" text-anchor="middle" fill="{panel_pill_fg}" font-size="12.5" font-weight="700" font-family="{FONT_SANS}">最近同步 · {esc(sync_date)}</text>
+  <rect x="736" y="318" width="394" height="42" rx="8" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
+  <rect x="736" y="326" width="3.5" height="26" rx="1.75" fill="{c_amber}"/>
+  <text x="752" y="344" fill="{c_amber}" font-size="14" font-weight="800" font-family="{FONT_SANS}">{total_stars} 颗星标</text>
+  <text x="1114" y="344" text-anchor="end" fill="{ink_sub}" font-size="12" font-family="{FONT_SANS}">{esc(latest_sub)}</text>
 
-  <text x="949" y="185" text-anchor="middle" fill="{panel_ink}" font-size="18.5" font-weight="800" font-family="{FONT_SANS}">{esc(slogan)}</text>
+  <!-- Carousel-style minimal indicator bars (chaoleme.cn signature) -->
+  <rect x="714" y="394" width="28" height="4" rx="2" fill="{accent}"/>
+  <rect x="750" y="394" width="18" height="4" rx="2" fill="{ind_idle}"/>
+  <rect x="776" y="394" width="18" height="4" rx="2" fill="{ind_idle}"/>
+  <rect x="802" y="394" width="18" height="4" rx="2" fill="{ind_idle}"/>
 
-  <!-- Row 1: Projects -->
-  <rect x="810" y="200" width="278" height="48" rx="13" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
-  <circle cx="838" cy="224" r="15" fill="{icon_bg}" stroke="{row_border}" stroke-width="1"/>
-  <g transform="translate(830 216)" stroke="{c_pink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M2 11l4.2-4.2 3 3L14 4"/>
-    <path d="M10.5 4H14v3.5"/>
-  </g>
-  <text x="864" y="222" fill="{c_pink}" font-size="16" font-weight="800" font-family="{FONT_SANS}">{repo_count} 个项目</text>
-  <text x="864" y="239" fill="{row_sub}" font-size="11.5" font-family="{FONT_SANS}">按近期代码活跃自动排列</text>
+  <!-- Bottom 4-column editorial ledger -->
+  <text x="48" y="454" fill="{ink_muted}" font-size="11" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">方向</text>
+  <text x="48" y="476" fill="{ink_main}" font-size="13.5" font-weight="700" font-family="{FONT_SANS}">{esc(focus)}</text>
 
-  <!-- Row 2: Releases -->
-  <rect x="810" y="256" width="278" height="48" rx="13" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
-  <circle cx="838" cy="280" r="15" fill="{icon_bg}" stroke="{row_border}" stroke-width="1"/>
-  <g transform="translate(830 272)" stroke="{c_blue}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M8 2L14 5.2 8 8.4 2 5.2 8 2z"/>
-    <path d="M2 8.4l6 3.2 6-3.2"/>
-    <path d="M2 11.4l6 3.2 6-3.2"/>
-  </g>
-  <text x="864" y="278" fill="{c_blue}" font-size="16" font-weight="800" font-family="{FONT_SANS}">{release_count} 条发布线</text>
-  <text x="864" y="295" fill="{row_sub}" font-size="11.5" font-family="{FONT_MONO}">{esc(rel_summary)}</text>
+  <line x1="340" y1="444" x2="340" y2="482" stroke="{border}" stroke-width="1"/>
+  <text x="364" y="454" fill="{ink_muted}" font-size="11" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">理念</text>
+  <text x="364" y="476" fill="{ink_main}" font-size="13.5" font-weight="700" font-family="{FONT_SANS}">{esc(approach)}</text>
 
-  <!-- Row 3: Stars -->
-  <rect x="810" y="312" width="278" height="48" rx="13" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
-  <circle cx="838" cy="336" r="15" fill="{icon_bg}" stroke="{row_border}" stroke-width="1"/>
-  <g transform="translate(830 328)" stroke="{c_peach}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M8 2l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.45 4.29 13.4l.71-4.13-3-2.92 4.15-.6L8 2z"/>
-  </g>
-  <text x="864" y="334" fill="{c_peach}" font-size="16" font-weight="800" font-family="{FONT_SANS}">{total_stars} 颗星标</text>
-  <text x="864" y="351" fill="{row_sub}" font-size="11.5" font-family="{FONT_SANS}">{esc(latest_sub)}</text>
+  <line x1="650" y1="444" x2="650" y2="482" stroke="{border}" stroke-width="1"/>
+  <text x="674" y="454" fill="{ink_muted}" font-size="11" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">状态</text>
+  <circle cx="680" cy="471" r="4" fill="{dot_ok}"/>
+  <text x="692" y="476" fill="{ink_main}" font-size="13.5" font-weight="700" font-family="{FONT_SANS}">{esc(status)}</text>
 
-  <!-- Bottom strip (PPTX Slide 1 clean footer bar) -->
-  <text x="48" y="431" fill="{ink_main}" font-size="15.5" font-weight="800" font-family="{FONT_SANS}">{esc(org_name)}</text>
-  <rect x="108" y="418" width="1.5" height="14" rx="0.75" fill="{divider}"/>
-  <text x="122" y="431" fill="{ink_main}" font-size="14.5" font-weight="700" font-family="{FONT_SANS}">{esc(cfg.get('org', 'Chaoleme-Studio'))}</text>
-  <text x="48" y="452" fill="{ink_sub}" font-size="12" font-family="{FONT_SANS}">按近期活跃度自动排列 · 每日最多同步一次</text>
-
-  <g filter="url(#shadow-soft-{mode})">
-    <rect x="868" y="416" width="284" height="36" rx="18" fill="{foot_pill_bg}" stroke="{foot_pill_border}" stroke-width="1.2"/>
-    <text x="1010" y="439" text-anchor="middle" fill="{foot_pill_fg}" font-size="13" font-weight="700" letter-spacing="0.4" font-family="{FONT_SANS}">{esc(footer_note)}</text>
-  </g>
+  <line x1="920" y1="444" x2="920" y2="482" stroke="{border}" stroke-width="1"/>
+  <text x="944" y="454" fill="{ink_muted}" font-size="11" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">最近同步</text>
+  <text x="944" y="476" fill="{ink_main}" font-size="13.5" font-weight="700" font-family="{FONT_MONO}">{esc(sync_date)}</text>
 </svg>
 """
 
@@ -446,21 +449,18 @@ def render_tracks_svg(
     sync_date: str,
 ) -> str:
     dark = mode == "dark"
-    outer_bg = "#0D1117" if dark else "#FFFFFF"
-    outer_border = "#2E222A" if dark else "#F2DDE5"
-    card_bg = "#191318" if dark else "#FFFFFF"
-    title_fg = "#FFF5F8" if dark else "#261820"
-    sub_fg = "#BFA8B4" if dark else "#6E5A63"
-    strip_bg = "#231B22" if dark else "#FAF6F8"
-    strip_border = "#362733" if dark else "#EFE3E8"
-    item_fg = "#FFF0F5" if dark else "#261820"
-    rule_color = "#FF6B9A" if dark else "#F43F75"
-    eyebrow_fg = "#FF85B0" if dark else "#E11D60"
-    pill_top_bg = "#2A1822" if dark else "#FFF1F5"
-    pill_top_border = "#5A2941" if dark else "#F9C4D6"
-    pill_top_fg = "#FF95BA" if dark else "#D62462"
-    sum_bg = "#2A1F26" if dark else "#2B1E25"
-    sum_fg = "#FFF5F8"
+    canvas_bg = "#0E1116" if dark else "#F6F8FB"
+    border = "#28303B" if dark else "#E1E6EE"
+    card_bg = "#161B22" if dark else "#FFFFFF"
+    card_border = "#2B333E" if dark else "#DFE5EE"
+    strip_bg = "#1D232B" if dark else "#F8FAFC"
+    strip_border = "#2D3540" if dark else "#E8EDF3"
+    ink_main = "#F3F6FA" if dark else "#18212F"
+    ink_sub = "#9DA7B4" if dark else "#5A6577"
+    ink_muted = "#7D8794" if dark else "#7B8595"
+    accent_main = "#F472A0" if dark else "#C83E6B"
+    watermark_fg = "#F472A0" if dark else "#DF7C9E"
+    grid_color = "#FFFFFF" if dark else "#18212F"
 
     buckets: dict[str, list[dict[str, Any]]] = {t["id"]: [] for t in cfg["tracks"]}
     default_track = cfg["tracks"][0]["id"]
@@ -474,31 +474,20 @@ def render_tracks_svg(
         reverse=True,
     )[:3]
 
-    grad_defs: list[str] = []
     cards_svg: list[str] = []
     col_w = 356
-    gap = 22
+    gap = 18
 
     for idx, track in enumerate(tracks_ordered):
-        x = 44 + idx * (col_w + gap)
+        x = 48 + idx * (col_w + gap)
         t_repos = buckets[track["id"]]
         accent = track["accent_dark"] if dark else track["accent_light"]
-        g0 = track.get("grad_start", accent)
-        g1 = track.get("grad_end", accent)
         p_bg = track["pill_bg_dark"] if dark else track["pill_bg_light"]
         p_fg = track["pill_fg_dark"] if dark else track["pill_fg_light"]
-        grad_id = f"tr-g-{mode}-{idx}"
-        grad_defs.append(
-            f"""    <linearGradient id="{grad_id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{g0}"/>
-      <stop offset="100%" stop-color="{g1}"/>
-    </linearGradient>"""
-        )
 
-        # Up to 2 tactile mini strips per card (PPTX Slide 2/7 style)
         strips_svg: list[str] = []
         for r_idx, repo in enumerate(t_repos[:2]):
-            sy = 198 + r_idx * 44
+            sy = 200 + r_idx * 44
             label = truncate_text(repo["display_name"], 19)
             right_info = (
                 f"{repo['release_tag']} · {repo['date_short']}"
@@ -506,20 +495,20 @@ def render_tracks_svg(
                 else repo["date_short"]
             )
             strips_svg.append(
-                f"""  <rect x="{x + 20}" y="{sy}" width="{col_w - 40}" height="36" rx="10" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
-  <text x="{x + 34}" y="{sy + 23}" fill="{item_fg}" font-size="13" font-weight="700" font-family="{FONT_MONO}">{esc(label)}</text>
-  <text x="{x + col_w - 34}" y="{sy + 23}" text-anchor="end" fill="{p_fg}" font-size="11.5" font-weight="700" font-family="{FONT_MONO}">{esc(right_info)}</text>"""
+                f"""  <rect x="{x + 20}" y="{sy}" width="{col_w - 40}" height="36" rx="8" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
+  <text x="{x + 32}" y="{sy + 23}" fill="{ink_main}" font-size="13" font-weight="700" font-family="{FONT_MONO}">{esc(label)}</text>
+  <text x="{x + col_w - 32}" y="{sy + 23}" text-anchor="end" fill="{p_fg}" font-size="11.5" font-weight="700" font-family="{FONT_MONO}">{esc(right_info)}</text>"""
             )
         if not t_repos:
             strips_svg.append(
-                f"""  <rect x="{x + 20}" y="198" width="{col_w - 40}" height="36" rx="10" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
-  <text x="{x + 34}" y="221" fill="{sub_fg}" font-size="12.5" font-family="{FONT_SANS}">暂无项目</text>"""
+                f"""  <rect x="{x + 20}" y="200" width="{col_w - 40}" height="36" rx="8" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
+  <text x="{x + 32}" y="223" fill="{ink_sub}" font-size="12.5" font-family="{FONT_SANS}">暂无项目</text>"""
             )
         elif len(t_repos) == 1:
             desc_short = truncate_text(t_repos[0]["subtitle"], 26)
             strips_svg.append(
-                f"""  <rect x="{x + 20}" y="242" width="{col_w - 40}" height="36" rx="10" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
-  <text x="{x + 34}" y="265" fill="{sub_fg}" font-size="12.5" font-family="{FONT_SANS}">{esc(desc_short)}</text>"""
+                f"""  <rect x="{x + 20}" y="244" width="{col_w - 40}" height="36" rx="8" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
+  <text x="{x + 32}" y="267" fill="{ink_sub}" font-size="12.5" font-family="{FONT_SANS}">{esc(desc_short)}</text>"""
             )
 
         tags: list[str] = []
@@ -533,85 +522,154 @@ def render_tracks_svg(
         chips_svg: list[str] = []
         cx = x + 20
         for tag in tags[:3]:
-            tw = int(sum(12.2 if ord(ch) > 127 else 7.0 for ch in tag) + 20)
+            tw = int(sum(12.2 if ord(ch) > 127 else 7.0 for ch in tag) + 18)
             if cx + tw > x + col_w - 16:
                 break
             chips_svg.append(
-                f'  <rect x="{cx}" y="294" width="{tw}" height="22" rx="11" fill="{p_bg}"/>'
+                f'  <rect x="{cx}" y="294" width="{tw}" height="22" rx="5" fill="{p_bg}"/>'
                 f'\n  <text x="{cx + tw / 2:.1f}" y="309" text-anchor="middle" fill="{p_fg}" font-size="11" font-weight="700" font-family="{FONT_SANS}">{esc(tag)}</text>'
             )
             cx += tw + 8
 
         cards_svg.append(
-            f"""  <g filter="url(#tr-shadow-{mode})">
-    <rect x="{x}" y="114" width="{col_w}" height="218" rx="18" fill="{card_bg}" stroke="{accent}" stroke-width="1.3"/>
-  </g>
-  <rect x="{x + 20}" y="134" width="46" height="46" rx="13" fill="url(#{grad_id})"/>
-  <text x="{x + 43}" y="164" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800" font-family="{FONT_MONO}">0{idx + 1}</text>
-  <text x="{x + 78}" y="155" fill="{title_fg}" font-size="18.5" font-weight="800" font-family="{FONT_SANS}">{esc(track['title'])}</text>
-  <rect x="{x + 78}" y="163" width="66" height="19" rx="9.5" fill="{p_bg}"/>
-  <text x="{x + 111}" y="176.5" text-anchor="middle" fill="{p_fg}" font-size="10.5" font-weight="700" font-family="{FONT_SANS}">{len(t_repos)} 个项目</text>
+            f"""  <rect x="{x}" y="118" width="{col_w}" height="214" rx="12" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
+  <rect x="{x + 20}" y="118" width="52" height="3.5" rx="1.75" fill="{accent}"/>
+  <text x="{x + 20}" y="150" fill="{accent}" font-size="12" font-weight="800" letter-spacing="0.8" font-family="{FONT_MONO}">0{idx + 1}</text>
+  <rect x="{x + col_w - 86}" y="135" width="66" height="20" rx="5" fill="{p_bg}"/>
+  <text x="{x + col_w - 53}" y="149" text-anchor="middle" fill="{p_fg}" font-size="10.5" font-weight="700" font-family="{FONT_SANS}">{len(t_repos)} 个项目</text>
+  <text x="{x + 20}" y="182" fill="{ink_main}" font-size="19" font-weight="800" font-family="{FONT_SANS}">{esc(track['title'])}</text>
 {chr(10).join(strips_svg)}
 {chr(10).join(chips_svg)}"""
         )
 
-    # Bottom proportional capsule navigation strip (PPTX Slide 2 signature!)
+    # Slim editorial distribution bar at the bottom
+    bar_x = 48
+    bar_y = 362
     total = max(len(repos), 1)
-    bar_x = 44
-    bar_y = 354
-    sum_w = 108
-    seg_gap = 10
-    avail_w = 1112 - sum_w - seg_gap * 3  # 974px shared across 3 capsules
-    weights = [max(len(buckets[t["id"]]), 0.65) for t in tracks_ordered]
-    w_sum = sum(weights)
-    seg_widths = [max(190, int(avail_w * (w / w_sum))) for w in weights]
-    diff = avail_w - sum(seg_widths)
-    seg_widths[-1] += diff
-
-    segs_svg: list[str] = []
-    sx = bar_x
-    for idx, (track, sw) in enumerate(zip(tracks_ordered, seg_widths)):
+    bar_total_w = 1104 - 160
+    seg_x = bar_x
+    bar_segs: list[str] = []
+    for idx, track in enumerate(tracks_ordered):
         count = len(buckets[track["id"]])
-        label = f"0{idx + 1}  {track['title']} · {count}"
-        segs_svg.append(
-            f'  <rect x="{sx}" y="{bar_y}" width="{sw}" height="32" rx="16" fill="url(#tr-g-{mode}-{idx})"/>'
-            f'\n  <text x="{sx + sw / 2:.1f}" y="{bar_y + 20.5}" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700" font-family="{FONT_SANS}">{esc(label)}</text>'
+        sw = max(8, int(bar_total_w * (count / total)))
+        if idx == len(tracks_ordered) - 1:
+            sw = (bar_x + bar_total_w) - seg_x
+        accent = track["accent_dark"] if dark else track["accent_light"]
+        bar_segs.append(
+            f'  <rect x="{seg_x}" y="{bar_y}" width="{sw}" height="5" fill="{accent}"/>'
         )
-        sx += sw + seg_gap
+        seg_x += sw + 3
 
-    segs_svg.append(
-        f'  <rect x="{sx}" y="{bar_y}" width="{sum_w}" height="32" rx="16" fill="{sum_bg}"/>'
-        f'\n  <text x="{sx + sum_w / 2:.1f}" y="{bar_y + 20.5}" text-anchor="middle" fill="{sum_fg}" font-size="12" font-weight="700" font-family="{FONT_SANS}">共 {len(repos)} 个项目</text>'
-    )
-
-    return f"""<svg width="1200" height="410" viewBox="0 0 1200 410" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="1200" height="396" viewBox="0 0 1200 396" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-{chr(10).join(grad_defs)}
-    <linearGradient id="tr-bar-{mode}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF6594"/>
-      <stop offset="100%" stop-color="#E11D60"/>
-    </linearGradient>
-    <filter id="tr-shadow-{mode}" x="-5%" y="-8%" width="110%" height="124%">
-      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#3B1024" flood-opacity="{ '0.32' if dark else '0.08' }"/>
-    </filter>
+    <pattern id="tr-grid-{mode}" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="{grid_color}" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <clipPath id="tr-frame-{mode}">
+      <rect x="4" y="4" width="1192" height="388" rx="18"/>
+    </clipPath>
+    <clipPath id="tr-bar-clip-{mode}">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_total_w + 6}" height="5" rx="2.5"/>
+    </clipPath>
   </defs>
 
-  <rect x="4" y="4" width="1192" height="402" rx="26" fill="{outer_bg}" stroke="{outer_border}" stroke-width="1.5"/>
+  <g clip-path="url(#tr-frame-{mode})">
+    <rect x="4" y="4" width="1192" height="388" fill="{canvas_bg}"/>
+    <rect x="4" y="4" width="1192" height="388" fill="url(#tr-grid-{mode})"/>
+    <!-- Subtle echo of the signature 「抄」 character -->
+    <text
+      x="1106"
+      y="196"
+      text-anchor="middle"
+      fill="{watermark_fg}"
+      fill-opacity="0.05"
+      font-size="230"
+      font-weight="900"
+      font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    >抄</text>
+  </g>
+  <rect x="4" y="4" width="1192" height="388" rx="18" stroke="{border}" stroke-width="1.2"/>
 
-  <!-- PPTX-style section header -->
-  <rect x="44" y="30" width="7" height="46" rx="3.5" fill="url(#tr-bar-{mode})"/>
-  <text x="64" y="44" fill="{eyebrow_fg}" font-size="12" font-weight="800" letter-spacing="1" font-family="{FONT_SANS}">板块一览</text>
-  <text x="64" y="72" fill="{title_fg}" font-size="25" font-weight="800" font-family="{FONT_SANS}">项目矩阵</text>
-
-  <rect x="976" y="37" width="180" height="32" rx="16" fill="{pill_top_bg}" stroke="{pill_top_border}" stroke-width="1.2"/>
-  <text x="1066" y="57.5" text-anchor="middle" fill="{pill_top_fg}" font-size="12" font-weight="700" font-family="{FONT_SANS}">最近同步：{esc(sync_date)}</text>
-
-  <rect x="44" y="90" width="1112" height="2.2" rx="1.1" fill="{rule_color}" fill-opacity="0.85"/>
+  <!-- Editorial section header (chaoleme.cn style) -->
+  <circle cx="52" cy="40" r="3.5" fill="{accent_main}"/>
+  <text x="63" y="44" fill="{accent_main}" font-size="12" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">01 / 项目矩阵</text>
+  <text x="48" y="80" fill="{ink_main}" font-size="28" font-weight="800" letter-spacing="-0.4" font-family="{FONT_SANS}">三类工具，来自真实的问题。</text>
+  <text x="1152" y="80" text-anchor="end" fill="{ink_muted}" font-size="12.5" font-weight="600" font-family="{FONT_SANS}">最近同步：{esc(sync_date)}</text>
+  <line x1="48" y1="98" x2="1152" y2="98" stroke="{border}" stroke-width="1"/>
 
 {chr(10).join(cards_svg)}
 
-  <!-- Bottom segmented capsule bar -->
-{chr(10).join(segs_svg)}
+  <!-- Minimal proportional distribution strip -->
+  <g clip-path="url(#tr-bar-clip-{mode})">
+{chr(10).join(bar_segs)}
+  </g>
+  <text x="1152" y="369" text-anchor="end" fill="{ink_sub}" font-size="12" font-weight="700" font-family="{FONT_SANS}">共 {len(repos)} 个项目 · 按活跃排序</text>
+</svg>
+"""
+
+
+def render_signature_svg() -> str:
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    svg { color: #C83E6B; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #F472A0; }
+    }
+    @keyframes draw-text {
+      0%, 12% { stroke-dashoffset: 760; opacity: 0.25; }
+      35%, 88% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -40; opacity: 0.92; }
+    }
+    @keyframes draw-tail {
+      0%, 20% { stroke-dashoffset: 240; opacity: 0; }
+      38%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -12; opacity: 0.95; }
+    }
+    @keyframes blink {
+      0%, 42% { opacity: 0; transform: scale(0.6); }
+      48%, 92% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0.8; transform: scale(0.96); }
+    }
+    .sig {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 760;
+      stroke-dashoffset: 760;
+      animation: draw-text 5s ease-in-out infinite;
+    }
+    .tail {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: draw-tail 5s ease-in-out infinite;
+    }
+    .dot {
+      fill: #FF9200;
+      opacity: 0;
+      transform-origin: center;
+      animation: blink 5s ease-in-out infinite;
+    }
+  </style>
+  <text
+    x="18"
+    y="76"
+    class="sig"
+    font-family="'Brush Script MT', 'Segoe Script', 'Snell Roundhand', cursive"
+    font-size="54"
+    font-style="italic"
+    letter-spacing="1"
+  >
+    Chaoleme
+  </text>
+  <path class="tail" d="M28 95 C112 118, 220 116, 302 86" />
+  <circle class="dot" cx="294" cy="87" r="3.4" />
 </svg>
 """
 
@@ -701,7 +759,10 @@ def render_snakes_md(cfg: dict[str, Any]) -> str:
 
 
 def render_footer_links(repos: list[dict[str, Any]], cfg: dict[str, Any]) -> str:
-    items = [f'<a href="https://github.com/{esc(cfg["org"])}">组织主页</a>']
+    items = []
+    if cfg.get("website"):
+        items.append(f'<a href="{esc(cfg["website"])}">官网</a>')
+    items.append(f'<a href="https://github.com/{esc(cfg["org"])}">组织主页</a>')
     for r in repos:
         items.append(f'<a href="{esc(r["url"])}">{esc(r["display_name"])}</a>')
     return " ·\n  ".join(items)
@@ -718,12 +779,7 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
 
 
 def write_hashed_svg(prefix: str, content: str) -> str:
-    """Write `<prefix>-<sha8>.svg` and remove stale files with the same prefix.
-
-    GitHub strips query strings (`?v=...`) from relative `<picture>` URLs and
-    serves raw SVGs with `Cache-Control: max-age=300`, so content-hashed
-    filenames ensure updates appear immediately in both CDN and browsers.
-    """
+    """Write `<prefix>-<sha8>.svg` and remove stale files with the same prefix."""
     encoded = content.encode("utf-8")
     digest = hashlib.sha256(encoded).hexdigest()[:8]
     filename = f"{prefix}-{digest}.svg"
@@ -757,41 +813,30 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
     hero_light_url = write_hashed_svg("hero-light", render_hero_svg("light", repos, cfg, sync_date))
     tracks_dark_url = write_hashed_svg("tracks-dark", render_tracks_svg("dark", repos, cfg, sync_date))
     tracks_light_url = write_hashed_svg("tracks-light", render_tracks_svg("light", repos, cfg, sync_date))
+    sig_url = write_hashed_svg("signature", render_signature_svg())
 
     readme = README_PATH.read_text(encoding="utf-8")
     readme = replace_block(
         readme,
         START_HERO,
         END_HERO,
-        render_picture_block(hero_dark_url, hero_light_url, "超了么工作室"),
+        render_picture_block(hero_dark_url, hero_light_url, "抄了么"),
     )
     readme = replace_block(
         readme,
         START_TRACKS,
         END_TRACKS,
-        render_picture_block(tracks_dark_url, tracks_light_url, "超了么项目矩阵"),
+        render_picture_block(tracks_dark_url, tracks_light_url, "抄了么项目矩阵"),
     )
     readme = replace_block(readme, START_PROJECTS, END_PROJECTS, render_projects_html(repos))
     readme = replace_block(readme, START_ROADMAP, END_ROADMAP, render_roadmap_md(repos))
     readme = replace_block(readme, START_SNAKES, END_SNAKES, render_snakes_md(cfg))
     readme = replace_block(readme, START_FOOTER, END_FOOTER, render_footer_links(repos, cfg))
-    if (PROFILE_DIR / "signature.svg").exists():
-        sig_content = (PROFILE_DIR / "signature.svg").read_text(encoding="utf-8")
-        sig_url = write_hashed_svg("signature", sig_content)
-        readme = re.sub(
-            r'\./signature(?:-[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?',
-            sig_url,
-            readme,
-        )
-    else:
-        existing_sigs = sorted(PROFILE_DIR.glob("signature-*.svg"))
-        if existing_sigs:
-            sig_url = f"./{existing_sigs[0].name}"
-            readme = re.sub(
-                r'\./signature(?:-[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?',
-                sig_url,
-                readme,
-            )
+    readme = re.sub(
+        r'\./signature(?:-[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?',
+        sig_url,
+        readme,
+    )
     README_PATH.write_text(readme, encoding="utf-8")
 
     print(f"已更新 {len(repos)} 个项目，同步日期：{sync_date}")
@@ -802,7 +847,7 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="更新超了么组织主页数据与 SVG")
+    parser = argparse.ArgumentParser(description="更新抄了么组织主页数据与 SVG")
     parser.add_argument("--fetch", action="store_true", help="调用 1 次 GitHub GraphQL 拉取数据")
     parser.add_argument("--data", type=Path, help="读取本地 JSON 快照文件")
     parser.add_argument("--save", type=Path, help="将 --fetch 拉取的快照写入文件")
