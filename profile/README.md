@@ -2,13 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./hero-light.svg" />
-    <img alt="超了么开源组织" src="./hero-light.svg" width="100%" />
+    <img alt="超了么工作室" src="./hero-light.svg" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <a href="#项目矩阵">项目矩阵</a> &nbsp;·&nbsp;
-  <a href="#开源项目">开源项目</a> &nbsp;·&nbsp;
+  <a href="#项目">项目</a> &nbsp;·&nbsp;
   <a href="#开发计划">开发计划</a> &nbsp;·&nbsp;
   <a href="#维护者贡献">维护者贡献</a> &nbsp;·&nbsp;
   <a href="https://github.com/Chaoleme-Studio">组织主页</a>
@@ -22,15 +22,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./tracks-light.svg" />
-    <img alt="超了么开源项目矩阵" src="./tracks-light.svg" width="100%" />
+    <img alt="超了么项目矩阵" src="./tracks-light.svg" width="100%" />
   </picture>
 </p>
 
 ---
 
-## 开源项目
+## 项目
 
-以下按**近期代码活跃度**自动排序，数据由定时任务**每日最多同步一次**（直接写入本地文件，避免页面加载时频繁调用外部接口）。
+按**近期活跃度**排列，数据每日最多自动更新一次。
 
 <!-- AUTO-PROJECTS:START -->
 <table>
@@ -95,7 +95,7 @@
 ## 维护者贡献
 
 <!-- AUTO-SNAKES:START -->
-以下动画由定时任务**每日最多生成一次**（当前上限 **4** 人，可在 `profile/config.json` 中按需增减名单），自动适配深 / 浅色主题。
+每日最多生成一次（上限 **4** 人，在 `profile/config.json` 中增减名单），自动适配深浅色主题。
 
 <p align="center">
   <sub>维护者：<a href="https://github.com/NOBB2333">@NOBB2333</a></sub><br />

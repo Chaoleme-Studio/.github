@@ -1,10 +1,12 @@
 {
   "org": "Chaoleme-Studio",
   "org_name": "超了么",
-  "org_badge": "超了么 · 开源组织",
-  "headline": "把日常痛点做成锋利的软件。",
-  "subline": "专注桌面效率、跨设备同步与实用小工具，写完就上，好用第一。",
-  "slogan": "「想借就借，不问就借，上来就借」",
+  "org_badge": "超了么工作室",
+  "headline_line1": "把日常痛点",
+  "headline_line2": "做成锋利的软件",
+  "subline": "桌面效率 · 跨端同步 · 实用工具 · 写完就上",
+  "slogan": "想借就借 · 不问就借",
+  "footer_note": "直接 · 实用 · 有活力 · 写完就上",
   "exclude_repos": [
     ".github"
   ],
@@ -17,35 +19,41 @@
     {
       "id": "desktop",
       "title": "桌面与工作台",
-      "accent_dark": "#38BDF8",
-      "accent_light": "#0284C7",
-      "pill_bg_dark": "#0C4A6E",
-      "pill_fg_dark": "#7DD3FC",
-      "pill_bg_light": "#E0F2FE",
-      "pill_fg_light": "#0369A1",
-      "fallback_tags": ["Electron", "Vue 3", "TS"]
+      "accent_dark": "#FF6B9A",
+      "accent_light": "#E93B77",
+      "grad_start": "#FF6B9A",
+      "grad_end": "#E11D60",
+      "pill_bg_dark": "#4A182B",
+      "pill_fg_dark": "#FFA6C4",
+      "pill_bg_light": "#FFF0F5",
+      "pill_fg_light": "#D62462",
+      "fallback_tags": ["Electron", "Vue 3", "TypeScript"]
     },
     {
       "id": "focus_sync",
       "title": "专注与跨端同步",
-      "accent_dark": "#10B981",
-      "accent_light": "#059669",
-      "pill_bg_dark": "#064E3B",
-      "pill_fg_dark": "#6EE7B7",
-      "pill_bg_light": "#D1FAE5",
-      "pill_fg_light": "#047857",
+      "accent_dark": "#60A5FA",
+      "accent_light": "#2E86DE",
+      "grad_start": "#56B4FF",
+      "grad_end": "#2563EB",
+      "pill_bg_dark": "#152B4D",
+      "pill_fg_dark": "#93C5FD",
+      "pill_bg_light": "#EEF6FF",
+      "pill_fg_light": "#1D6FD1",
       "fallback_tags": ["Rust", "Go", "Kotlin"]
     },
     {
       "id": "plugins",
       "title": "设计交付插件",
-      "accent_dark": "#818CF8",
-      "accent_light": "#4F46E5",
-      "pill_bg_dark": "#312E81",
-      "pill_fg_dark": "#C7D2FE",
-      "pill_bg_light": "#E0E7FF",
-      "pill_fg_light": "#4338CA",
-      "fallback_tags": ["JavaScript", "CEP", "AI 插件"]
+      "accent_dark": "#FDBA74",
+      "accent_light": "#F07A2B",
+      "grad_start": "#FFB067",
+      "grad_end": "#EA580C",
+      "pill_bg_dark": "#442411",
+      "pill_fg_dark": "#FDBA74",
+      "pill_bg_light": "#FFF4EB",
+      "pill_fg_light": "#D45D14",
+      "fallback_tags": ["JavaScript", "Adobe CEP", "AI 插件"]
     }
   ],
   "projects": {

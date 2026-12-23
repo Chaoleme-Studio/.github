@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Generate pure-Chinese GitHub org profile SVGs and README sections.
 
+Visual language: airy white editorial canvas + vibrant strawberry-berry hero card
++ crisp color-coded elevated cards (Berry / Sky / Peach) + bottom capsule bar.
+
 Safety guarantees:
-- Strictly queries PUBLIC, non-archived repositories via a single GraphQL call.
+- Strictly queries PUBLIC, non-archived repositories via GraphQL (privacy: PUBLIC).
 - Never reads, stores, or mentions private repositories or private members.
 - Snake usernames come strictly from the explicit whitelist in profile/config.json
   and are hard-capped at `max_snake_members` (max 4).
@@ -16,7 +19,6 @@ import html
 import json
 import os
 import re
-import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -165,10 +167,10 @@ def normalize_repos(data: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str,
                 "display_name": meta.get("display_name") or name,
                 "url": raw.get("url") or f"https://github.com/{cfg['org']}/{name}",
                 "track": meta.get("track") or "desktop",
-                "subtitle": meta.get("subtitle") or "开源项目",
+                "subtitle": meta.get("subtitle") or "实用工具",
                 "description": meta.get("description")
                 or (raw.get("description") or "").strip()
-                or "持续迭代中的开源工具。",
+                or "持续迭代中的实用工具。",
                 "tags": tags[:4],
                 "roadmap": meta.get("roadmap") or "持续维护与体验优化",
                 "stars": int(raw.get("stargazerCount") or 0),
@@ -180,7 +182,6 @@ def normalize_repos(data: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str,
                 "release_url": (release or {}).get("url") or "",
             }
         )
-    # Sort strictly by latest push activity descending, then stars, then name
     repos.sort(key=lambda r: (r["pushed_at"], r["stars"], r["name"]), reverse=True)
     return repos
 
@@ -213,51 +214,67 @@ def truncate_text(text: str, max_units: float) -> str:
 
 
 def render_hero_svg(
-    mode: str, repos: list[dict[str, Any]], cfg: dict[str, Any]
+    mode: str, repos: list[dict[str, Any]], cfg: dict[str, Any], sync_date: str
 ) -> str:
     dark = mode == "dark"
     if dark:
-        bg0, bg1, bg2 = "#0D1117", "#0F172A", "#0B1120"
-        bar0, bar1, bar2 = "#10B981", "#38BDF8", "#818CF8"
-        glow1, glow1_op = "#10B981", "0.22"
-        glow2, glow2_op = "#6366F1", "0.18"
-        dot_color = "#94A3B8"
-        ring1, ring2 = "#38BDF8", "#10B981"
-        border = "#30363D"
-        pill_bg = "#161B22"
-        pill_fg = "#E6EDF3"
-        pill_muted = "#94A3B8"
-        title_fg = "#F0F6FC"
-        sub_fg = "#94A3B8"
-        slogan_fg = "#34D399"
-        card_bg = "#161B22"
-        card_op = "0.92"
-        kpi_num = "#F0F6FC"
-        kpi_unit = "#CBD5E1"
-        kpi_sub = "#8B949E"
-        lbl_colors = ["#34D399", "#38BDF8", "#818CF8", "#FBBF24"]
-        dot_left, dot_right = "#10B981", "#38BDF8"
+        outer_bg = "#0D1117"
+        outer_border = "#2E222A"
+        corner_blue = "#16243A"
+        corner_pink = "#2B1723"
+        ink_main = "#FFF5F8"
+        ink_sub = "#BFA8B4"
+        divider = "#3B2D35"
+        top_pill_bg = "#1D1720"
+        top_pill_border = "#442636"
+        top_pill_fg = "#FF8FB6"
+        hero_g0, hero_g1, hero_g2 = "#F45C8D", "#DE2969", "#C2185B"
+        hero_shadow = "#000000"
+        hero_shadow_op = "0.42"
+        panel_bg = "#191318"
+        panel_border = "#3E2633"
+        panel_pill_bg = "#351A28"
+        panel_pill_fg = "#FF99BC"
+        panel_ink = "#FFF5F8"
+        row_bg = "#231B22"
+        row_border = "#362733"
+        icon_bg = "#181217"
+        c_pink, c_blue, c_peach = "#FF7AA8", "#60A5FA", "#FDBA74"
+        row_sub = "#BFA8B4"
+        foot_pill_bg = "#2A1822"
+        foot_pill_border = "#5A2941"
+        foot_pill_fg = "#FF95BA"
+        badge_fg = "#D62462"
+        white_pill_bg = "#FFFFFF"
     else:
-        bg0, bg1, bg2 = "#FFFFFF", "#F8FAFC", "#F1F5F9"
-        bar0, bar1, bar2 = "#059669", "#0284C7", "#4F46E5"
-        glow1, glow1_op = "#10B981", "0.13"
-        glow2, glow2_op = "#6366F1", "0.09"
-        dot_color = "#64748B"
-        ring1, ring2 = "#0284C7", "#059669"
-        border = "#D0D7DE"
-        pill_bg = "#FFFFFF"
-        pill_fg = "#0F172A"
-        pill_muted = "#475569"
-        title_fg = "#0F172A"
-        sub_fg = "#475569"
-        slogan_fg = "#047857"
-        card_bg = "#FFFFFF"
-        card_op = "0.95"
-        kpi_num = "#0F172A"
-        kpi_unit = "#334155"
-        kpi_sub = "#64748B"
-        lbl_colors = ["#059669", "#0284C7", "#4F46E5", "#B45309"]
-        dot_left, dot_right = "#059669", "#0284C7"
+        outer_bg = "#FFFFFF"
+        outer_border = "#F2DDE5"
+        corner_blue = "#EEF5FF"
+        corner_pink = "#FFF0F5"
+        ink_main = "#261820"
+        ink_sub = "#6E5A63"
+        divider = "#E8D5DD"
+        top_pill_bg = "#FFF2F6"
+        top_pill_border = "#F9C8DA"
+        top_pill_fg = "#D62462"
+        hero_g0, hero_g1, hero_g2 = "#FF6594", "#F43F75", "#E11D60"
+        hero_shadow = "#E11D60"
+        hero_shadow_op = "0.22"
+        panel_bg = "#FFFFFF"
+        panel_border = "#FBE2EB"
+        panel_pill_bg = "#FFF0F5"
+        panel_pill_fg = "#D62462"
+        panel_ink = "#261820"
+        row_bg = "#FAF5F7"
+        row_border = "#F0E2E8"
+        icon_bg = "#FFFFFF"
+        c_pink, c_blue, c_peach = "#E11D60", "#2563EB", "#EA580C"
+        row_sub = "#6E5A63"
+        foot_pill_bg = "#FFF1F5"
+        foot_pill_border = "#F9C4D6"
+        foot_pill_fg = "#D62462"
+        badge_fg = "#E11D60"
+        white_pill_bg = "#FFFFFF"
 
     repo_count = len(repos)
     releases = [r for r in repos if r["release_tag"]]
@@ -271,102 +288,148 @@ def render_hero_svg(
         else "暂无正式发行版"
     )
     rel_summary = truncate_text(rel_summary, 18)
-
-    latest_date = latest["date_short"] if latest else "—"
     latest_sub = (
-        f"最近活跃：{truncate_text(latest['display_name'], 12)}"
+        f"最新：{truncate_text(latest['display_name'], 10)} · {latest['date_short']}"
         if latest
-        else "暂无公开更新"
+        else "暂无近期动态"
     )
 
-    kpis = [
-        ("开源项目", f"{repo_count:02d}", "个", "按近期活跃度自动排序", 104),
-        ("发布版本", f"{release_count:02d}", "条", rel_summary, 104),
-        ("累计星标", f"{total_stars:02d}", "颗", "全部公开仓库合计", 104),
-        ("最近更新", latest_date, "", latest_sub, 0),
-    ]
+    h1 = cfg.get("headline_line1", "把日常痛点")
+    h2 = cfg.get("headline_line2", "做成锋利的软件")
+    org_name = cfg.get("org_name", "超了么")
+    org_badge = cfg.get("org_badge", "超了么工作室")
+    subline = cfg.get("subline", "桌面效率 · 跨端同步 · 实用工具 · 写完就上")
+    slogan = cfg.get("slogan", "想借就借 · 不问就借")
+    footer_note = cfg.get("footer_note", "直接 · 实用 · 有活力 · 写完就上")
 
-    # Compute dynamic unit offset based on numeric text width
-    def num_unit_x(base_x: int, num_str: str) -> int:
-        width = 0.0
-        for ch in num_str:
-            width += 21.0 if ch.isdigit() else 12.0
-        return int(base_x + width + 10)
-
-    cards_svg: list[str] = []
-    for idx, (label, num_str, unit, sub, _) in enumerate(kpis):
-        x = 48 + idx * 280
-        unit_el = ""
-        if unit:
-            ux = num_unit_x(x + 20, num_str)
-            unit_el = (
-                f'<text x="{ux}" y="305" fill="{kpi_unit}" font-size="15" '
-                f'font-weight="600" font-family="{FONT_SANS}">{esc(unit)}</text>'
-            )
-        cards_svg.append(
-            f"""  <rect x="{x}" y="242" width="264" height="102" rx="16" fill="{card_bg}" fill-opacity="{card_op}" stroke="{border}" stroke-width="1"/>
-  <text x="{x + 20}" y="270" fill="{lbl_colors[idx]}" font-size="12.5" font-weight="700" letter-spacing="0.8" font-family="{FONT_SANS}">{esc(label)}</text>
-  <text x="{x + 20}" y="308" fill="{kpi_num}" font-size="32" font-weight="800" font-family="{FONT_MONO}">{esc(num_str)}</text>
-  {unit_el}
-  <text x="{x + 20}" y="330" fill="{kpi_sub}" font-size="12.5" font-family="{FONT_SANS}">{esc(sub)}</text>"""
-        )
-
-    return f"""<svg width="1200" height="384" viewBox="0 0 1200 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="1200" height="476" viewBox="0 0 1200 476" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg-{mode}" x1="0" y1="0" x2="1200" y2="384" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{bg0}"/>
-      <stop offset="55%" stop-color="{bg1}"/>
-      <stop offset="100%" stop-color="{bg2}"/>
+    <linearGradient id="hero-grad-{mode}" x1="44" y1="84" x2="1156" y2="398" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{hero_g0}"/>
+      <stop offset="52%" stop-color="{hero_g1}"/>
+      <stop offset="100%" stop-color="{hero_g2}"/>
     </linearGradient>
-    <linearGradient id="accent-{mode}" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{bar0}"/>
-      <stop offset="48%" stop-color="{bar1}"/>
-      <stop offset="100%" stop-color="{bar2}"/>
+    <linearGradient id="brand-icon-{mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF7AA8"/>
+      <stop offset="100%" stop-color="#E11D60"/>
     </linearGradient>
-    <radialGradient id="g1-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 70) rotate(140) scale(460 280)">
-      <stop offset="0%" stop-color="{glow1}" stop-opacity="{glow1_op}"/>
-      <stop offset="100%" stop-color="{glow1}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 340) rotate(-18) scale(420 260)">
-      <stop offset="0%" stop-color="{glow2}" stop-opacity="{glow2_op}"/>
-      <stop offset="100%" stop-color="{glow2}" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots-{mode}" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="{dot_color}" fill-opacity="0.16"/>
-    </pattern>
-    <clipPath id="hero-clip-{mode}">
-      <rect x="8" y="8" width="1184" height="368" rx="24"/>
+    <clipPath id="outer-clip-{mode}">
+      <rect x="4" y="4" width="1192" height="468" rx="26"/>
     </clipPath>
+    <clipPath id="banner-clip-{mode}">
+      <rect x="44" y="84" width="1112" height="314" rx="28"/>
+    </clipPath>
+    <filter id="shadow-hero-{mode}" x="-4%" y="-6%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="{hero_shadow}" flood-opacity="{hero_shadow_op}"/>
+    </filter>
+    <filter id="shadow-card-{mode}" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#3B0B20" flood-opacity="{ '0.30' if dark else '0.13' }"/>
+    </filter>
+    <filter id="shadow-soft-{mode}" x="-8%" y="-12%" width="116%" height="136%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#261820" flood-opacity="{ '0.24' if dark else '0.08' }"/>
+    </filter>
   </defs>
 
-  <g clip-path="url(#hero-clip-{mode})">
-    <rect x="8" y="8" width="1184" height="368" fill="url(#bg-{mode})"/>
-    <rect x="8" y="8" width="1184" height="368" fill="url(#dots-{mode})"/>
-    <rect x="8" y="8" width="1184" height="368" fill="url(#g1-{mode})"/>
-    <rect x="8" y="8" width="1184" height="368" fill="url(#g2-{mode})"/>
-    <rect x="8" y="8" width="1184" height="4" fill="url(#accent-{mode})"/>
-    <circle cx="1096" cy="112" r="118" stroke="{ring1}" stroke-opacity="0.13" stroke-width="1"/>
-    <circle cx="1096" cy="112" r="76" stroke="{ring2}" stroke-opacity="0.17" stroke-width="1" stroke-dasharray="4 6"/>
-    <circle cx="1096" cy="112" r="6" fill="{ring2}" fill-opacity="0.72"/>
-    <circle cx="1042" cy="58" r="3" fill="{ring1}" fill-opacity="0.72"/>
-    <circle cx="1150" cy="158" r="3" fill="{bar2}" fill-opacity="0.72"/>
+  <!-- Outer airy canvas with soft peeking corner circles (PPTX Slide 1 rhythm) -->
+  <g clip-path="url(#outer-clip-{mode})">
+    <rect x="4" y="4" width="1192" height="468" fill="{outer_bg}"/>
+    <circle cx="1118" cy="36" r="186" fill="{corner_blue}"/>
+    <circle cx="1160" cy="456" r="144" fill="{corner_pink}"/>
+  </g>
+  <rect x="4" y="4" width="1192" height="468" rx="26" stroke="{outer_border}" stroke-width="1.5"/>
+
+  <!-- Top bar -->
+  <rect x="48" y="29" width="30" height="30" rx="9" fill="url(#brand-icon-{mode})"/>
+  <path d="M63 35.5l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2 2.2-6z" fill="#FFFFFF"/>
+  <text x="88" y="51" fill="{ink_main}" font-size="22" font-weight="800" font-family="{FONT_SANS}">{esc(org_name)}</text>
+  <rect x="171" y="34" width="1.5" height="20" rx="0.75" fill="{divider}"/>
+  <text x="187" y="50" fill="{ink_sub}" font-size="14.5" font-weight="500" font-family="{FONT_SANS}">桌面与效率工具</text>
+
+  <g filter="url(#shadow-soft-{mode})">
+    <rect x="946" y="27" width="206" height="34" rx="17" fill="{top_pill_bg}" stroke="{top_pill_border}" stroke-width="1.2"/>
+    <text x="1049" y="49" text-anchor="middle" fill="{top_pill_fg}" font-size="12.5" font-weight="700" font-family="{FONT_SANS}">活跃排序 · 每日更新一次</text>
   </g>
 
-  <rect x="8" y="8" width="1184" height="368" rx="24" stroke="{border}" stroke-width="1.5"/>
+  <!-- Main Strawberry-Berry Hero Banner -->
+  <g filter="url(#shadow-hero-{mode})">
+    <rect x="44" y="84" width="1112" height="314" rx="28" fill="url(#hero-grad-{mode})"/>
+  </g>
 
-  <rect x="48" y="42" width="186" height="32" rx="16" fill="{pill_bg}" stroke="{border}" stroke-width="1"/>
-  <circle cx="68" cy="58" r="4.5" fill="{dot_left}"/>
-  <text x="82" y="63" fill="{pill_fg}" font-size="13" font-weight="600" letter-spacing="0.6" font-family="{FONT_SANS}">{esc(cfg['org_badge'])}</text>
+  <g clip-path="url(#banner-clip-{mode})">
+    <!-- Subtle diagonal editorial ribbons (PPTX Slide 1 texture) -->
+    <g transform="rotate(-14 600 240)" fill="#FFFFFF">
+      <rect x="80" y="-120" width="96" height="720" fill-opacity="0.055"/>
+      <rect x="260" y="-120" width="118" height="720" fill-opacity="0.045"/>
+      <rect x="468" y="-120" width="84" height="720" fill-opacity="0.06"/>
+      <rect x="650" y="-120" width="128" height="720" fill-opacity="0.04"/>
+    </g>
+    <!-- Layered soft translucent circles behind the floating white card -->
+    <circle cx="965" cy="182" r="218" fill="#FFFFFF" fill-opacity="0.075"/>
+    <circle cx="1012" cy="368" r="154" fill="#FFFFFF" fill-opacity="0.065"/>
+  </g>
 
-  <rect x="978" y="42" width="174" height="32" rx="16" fill="{pill_bg}" stroke="{border}" stroke-width="1"/>
-  <circle cx="998" cy="58" r="4" fill="{dot_right}"/>
-  <text x="1012" y="63" fill="{pill_muted}" font-size="12.5" font-weight="500" font-family="{FONT_SANS}">每日最多同步一次</text>
+  <!-- Left headline block -->
+  <g filter="url(#shadow-soft-{mode})">
+    <rect x="92" y="130" width="136" height="34" rx="17" fill="{white_pill_bg}"/>
+    <text x="160" y="152" text-anchor="middle" fill="{badge_fg}" font-size="13.5" font-weight="800" letter-spacing="0.4" font-family="{FONT_SANS}">{esc(org_badge)}</text>
+  </g>
 
-  <text x="48" y="138" fill="{title_fg}" font-size="44" font-weight="800" letter-spacing="-0.5" font-family="{FONT_SANS}">{esc(cfg['headline'])}</text>
-  <text x="48" y="176" fill="{sub_fg}" font-size="18" font-weight="400" font-family="{FONT_SANS}">{esc(cfg['subline'])}</text>
-  <text x="48" y="210" fill="{slogan_fg}" font-size="14.5" font-weight="600" letter-spacing="0.4" font-family="{FONT_SANS}">{esc(cfg['slogan'])}  ·  务实、直接、按近期活跃排序。</text>
+  <text x="92" y="220" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="0.5" font-family="{FONT_SANS}">{esc(h1)}</text>
+  <text x="92" y="280" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="0.5" font-family="{FONT_SANS}">{esc(h2)}</text>
 
-{chr(10).join(cards_svg)}
+  <rect x="92" y="304" width="104" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
+  <text x="92" y="346" fill="#FFFFFF" fill-opacity="0.95" font-size="17" font-weight="500" letter-spacing="0.6" font-family="{FONT_SANS}">{esc(subline)}</text>
+
+  <!-- Right floating summary card (PPTX Slide 1 signature) -->
+  <g filter="url(#shadow-card-{mode})">
+    <rect x="784" y="108" width="330" height="266" rx="22" fill="{panel_bg}" stroke="{panel_border}" stroke-width="1"/>
+  </g>
+
+  <rect x="854" y="128" width="190" height="30" rx="15" fill="{panel_pill_bg}"/>
+  <text x="949" y="148" text-anchor="middle" fill="{panel_pill_fg}" font-size="12.5" font-weight="700" font-family="{FONT_SANS}">最近同步 · {esc(sync_date)}</text>
+
+  <text x="949" y="185" text-anchor="middle" fill="{panel_ink}" font-size="18.5" font-weight="800" font-family="{FONT_SANS}">{esc(slogan)}</text>
+
+  <!-- Row 1: Projects -->
+  <rect x="810" y="200" width="278" height="48" rx="13" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
+  <circle cx="838" cy="224" r="15" fill="{icon_bg}" stroke="{row_border}" stroke-width="1"/>
+  <g transform="translate(830 216)" stroke="{c_pink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M2 11l4.2-4.2 3 3L14 4"/>
+    <path d="M10.5 4H14v3.5"/>
+  </g>
+  <text x="864" y="222" fill="{c_pink}" font-size="16" font-weight="800" font-family="{FONT_SANS}">{repo_count} 个项目</text>
+  <text x="864" y="239" fill="{row_sub}" font-size="11.5" font-family="{FONT_SANS}">按近期代码活跃自动排列</text>
+
+  <!-- Row 2: Releases -->
+  <rect x="810" y="256" width="278" height="48" rx="13" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
+  <circle cx="838" cy="280" r="15" fill="{icon_bg}" stroke="{row_border}" stroke-width="1"/>
+  <g transform="translate(830 272)" stroke="{c_blue}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M8 2L14 5.2 8 8.4 2 5.2 8 2z"/>
+    <path d="M2 8.4l6 3.2 6-3.2"/>
+    <path d="M2 11.4l6 3.2 6-3.2"/>
+  </g>
+  <text x="864" y="278" fill="{c_blue}" font-size="16" font-weight="800" font-family="{FONT_SANS}">{release_count} 条发布线</text>
+  <text x="864" y="295" fill="{row_sub}" font-size="11.5" font-family="{FONT_MONO}">{esc(rel_summary)}</text>
+
+  <!-- Row 3: Stars -->
+  <rect x="810" y="312" width="278" height="48" rx="13" fill="{row_bg}" stroke="{row_border}" stroke-width="1"/>
+  <circle cx="838" cy="336" r="15" fill="{icon_bg}" stroke="{row_border}" stroke-width="1"/>
+  <g transform="translate(830 328)" stroke="{c_peach}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M8 2l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.45 4.29 13.4l.71-4.13-3-2.92 4.15-.6L8 2z"/>
+  </g>
+  <text x="864" y="334" fill="{c_peach}" font-size="16" font-weight="800" font-family="{FONT_SANS}">{total_stars} 颗星标</text>
+  <text x="864" y="351" fill="{row_sub}" font-size="11.5" font-family="{FONT_SANS}">{esc(latest_sub)}</text>
+
+  <!-- Bottom strip (PPTX Slide 1 clean footer bar) -->
+  <text x="48" y="431" fill="{ink_main}" font-size="15.5" font-weight="800" font-family="{FONT_SANS}">{esc(org_name)}</text>
+  <rect x="108" y="418" width="1.5" height="14" rx="0.75" fill="{divider}"/>
+  <text x="122" y="431" fill="{ink_main}" font-size="14.5" font-weight="700" font-family="{FONT_SANS}">{esc(cfg.get('org', 'Chaoleme-Studio'))}</text>
+  <text x="48" y="452" fill="{ink_sub}" font-size="12" font-family="{FONT_SANS}">按近期活跃度自动排列 · 每日最多同步一次</text>
+
+  <g filter="url(#shadow-soft-{mode})">
+    <rect x="868" y="416" width="284" height="36" rx="18" fill="{foot_pill_bg}" stroke="{foot_pill_border}" stroke-width="1.2"/>
+    <text x="1010" y="439" text-anchor="middle" fill="{foot_pill_fg}" font-size="13" font-weight="700" letter-spacing="0.4" font-family="{FONT_SANS}">{esc(footer_note)}</text>
+  </g>
 </svg>
 """
 
@@ -379,17 +442,21 @@ def render_tracks_svg(
 ) -> str:
     dark = mode == "dark"
     outer_bg = "#0D1117" if dark else "#FFFFFF"
-    card_bg = "#161B22" if dark else "#F8FAFC"
-    border = "#30363D" if dark else "#D0D7DE"
-    title_fg = "#F0F6FC" if dark else "#0F172A"
-    sub_fg = "#8B949E" if dark else "#64748B"
-    item_fg = "#E6EDF3" if dark else "#1E293B"
-    meta_fg = "#8B949E" if dark else "#64748B"
-    chip_bg = "#0D1117" if dark else "#FFFFFF"
-    chip_border = "#30363D" if dark else "#CBD5E1"
-    chip_fg = "#94A3B8" if dark else "#475569"
+    outer_border = "#2E222A" if dark else "#F2DDE5"
+    card_bg = "#191318" if dark else "#FFFFFF"
+    title_fg = "#FFF5F8" if dark else "#261820"
+    sub_fg = "#BFA8B4" if dark else "#6E5A63"
+    strip_bg = "#231B22" if dark else "#FAF6F8"
+    strip_border = "#362733" if dark else "#EFE3E8"
+    item_fg = "#FFF0F5" if dark else "#261820"
+    rule_color = "#FF6B9A" if dark else "#F43F75"
+    eyebrow_fg = "#FF85B0" if dark else "#E11D60"
+    pill_top_bg = "#2A1822" if dark else "#FFF1F5"
+    pill_top_border = "#5A2941" if dark else "#F9C4D6"
+    pill_top_fg = "#FF95BA" if dark else "#D62462"
+    sum_bg = "#2A1F26" if dark else "#2B1E25"
+    sum_fg = "#FFF5F8"
 
-    # Group repos into tracks, ordered by each track's latest activity
     buckets: dict[str, list[dict[str, Any]]] = {t["id"]: [] for t in cfg["tracks"]}
     default_track = cfg["tracks"][0]["id"]
     for repo in repos:
@@ -400,51 +467,56 @@ def render_tracks_svg(
         cfg["tracks"],
         key=lambda t: buckets[t["id"]][0]["pushed_at"] if buckets[t["id"]] else "",
         reverse=True,
-    )
+    )[:3]
 
-    # 3 equal columns inside 1104px (x=48..1152), gap 21px -> width 354px
-    clip_defs: list[str] = []
+    grad_defs: list[str] = []
     cards_svg: list[str] = []
-    col_w = 354
-    gap = 21
+    col_w = 356
+    gap = 22
 
-    for idx, track in enumerate(tracks_ordered[:3]):
-        x = 48 + idx * (col_w + gap)
+    for idx, track in enumerate(tracks_ordered):
+        x = 44 + idx * (col_w + gap)
         t_repos = buckets[track["id"]]
         accent = track["accent_dark"] if dark else track["accent_light"]
-        pill_bg = track["pill_bg_dark"] if dark else track["pill_bg_light"]
-        pill_fg = track["pill_fg_dark"] if dark else track["pill_fg_light"]
-        pill_op = ' fill-opacity="0.72"' if dark else ""
-        clip_id = f"tr-clip-{mode}-{idx}"
-        clip_defs.append(
-            f'    <clipPath id="{clip_id}"><rect x="{x}" y="108" width="{col_w}" height="190" rx="16"/></clipPath>'
+        g0 = track.get("grad_start", accent)
+        g1 = track.get("grad_end", accent)
+        p_bg = track["pill_bg_dark"] if dark else track["pill_bg_light"]
+        p_fg = track["pill_fg_dark"] if dark else track["pill_fg_light"]
+        grad_id = f"tr-g-{mode}-{idx}"
+        grad_defs.append(
+            f"""    <linearGradient id="{grad_id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{g0}"/>
+      <stop offset="100%" stop-color="{g1}"/>
+    </linearGradient>"""
         )
 
-        # Render up to 2 repos per card cleanly; show "+N 个" if more
-        lines_svg: list[str] = []
+        # Up to 2 tactile mini strips per card (PPTX Slide 2/7 style)
+        strips_svg: list[str] = []
         for r_idx, repo in enumerate(t_repos[:2]):
-            y = 208 + r_idx * 28
+            sy = 198 + r_idx * 44
             label = truncate_text(repo["display_name"], 19)
             right_info = (
                 f"{repo['release_tag']} · {repo['date_short']}"
                 if repo["release_tag"]
                 else repo["date_short"]
             )
-            lines_svg.append(
-                f'  <text x="{x + 22}" y="{y}" fill="{item_fg}" font-size="13.5" font-weight="600" font-family="{FONT_MONO}">{esc(label)}</text>'
-                f'\n  <text x="{x + col_w - 22}" y="{y}" text-anchor="end" fill="{meta_fg}" font-size="12" font-family="{FONT_MONO}">{esc(right_info)}</text>'
+            strips_svg.append(
+                f"""  <rect x="{x + 20}" y="{sy}" width="{col_w - 40}" height="36" rx="10" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
+  <text x="{x + 34}" y="{sy + 23}" fill="{item_fg}" font-size="13" font-weight="700" font-family="{FONT_MONO}">{esc(label)}</text>
+  <text x="{x + col_w - 34}" y="{sy + 23}" text-anchor="end" fill="{p_fg}" font-size="11.5" font-weight="700" font-family="{FONT_MONO}">{esc(right_info)}</text>"""
             )
         if not t_repos:
-            lines_svg.append(
-                f'  <text x="{x + 22}" y="208" fill="{meta_fg}" font-size="13" font-family="{FONT_SANS}">暂无公开项目</text>'
+            strips_svg.append(
+                f"""  <rect x="{x + 20}" y="198" width="{col_w - 40}" height="36" rx="10" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
+  <text x="{x + 34}" y="221" fill="{sub_fg}" font-size="12.5" font-family="{FONT_SANS}">暂无项目</text>"""
             )
         elif len(t_repos) == 1:
             desc_short = truncate_text(t_repos[0]["subtitle"], 26)
-            lines_svg.append(
-                f'  <text x="{x + 22}" y="236" fill="{meta_fg}" font-size="12.5" font-family="{FONT_SANS}">{esc(desc_short)}</text>'
+            strips_svg.append(
+                f"""  <rect x="{x + 20}" y="242" width="{col_w - 40}" height="36" rx="10" fill="{strip_bg}" stroke="{strip_border}" stroke-width="1"/>
+  <text x="{x + 34}" y="265" fill="{sub_fg}" font-size="12.5" font-family="{FONT_SANS}">{esc(desc_short)}</text>"""
             )
 
-        # Collect distinct tags for this track
         tags: list[str] = []
         for repo in t_repos:
             for tag in repo["tags"]:
@@ -452,42 +524,89 @@ def render_tracks_svg(
                     tags.append(tag)
         if not tags:
             tags = list(track.get("fallback_tags", []))
+
         chips_svg: list[str] = []
-        cx = x + 22
+        cx = x + 20
         for tag in tags[:3]:
-            tw = int(sum(13.0 if ord(ch) > 127 else 7.2 for ch in tag) + 18)
-            if cx + tw > x + col_w - 18:
+            tw = int(sum(12.2 if ord(ch) > 127 else 7.0 for ch in tag) + 20)
+            if cx + tw > x + col_w - 16:
                 break
             chips_svg.append(
-                f'  <rect x="{cx}" y="256" width="{tw}" height="24" rx="6" fill="{chip_bg}" stroke="{chip_border}" stroke-width="1"/>'
-                f'\n  <text x="{cx + tw / 2:.1f}" y="272" text-anchor="middle" fill="{chip_fg}" font-size="11.5" font-family="{FONT_SANS}">{esc(tag)}</text>'
+                f'  <rect x="{cx}" y="294" width="{tw}" height="22" rx="11" fill="{p_bg}"/>'
+                f'\n  <text x="{cx + tw / 2:.1f}" y="309" text-anchor="middle" fill="{p_fg}" font-size="11" font-weight="700" font-family="{FONT_SANS}">{esc(tag)}</text>'
             )
             cx += tw + 8
 
         cards_svg.append(
-            f"""  <rect x="{x}" y="108" width="{col_w}" height="190" rx="16" fill="{card_bg}" stroke="{border}" stroke-width="1"/>
-  <g clip-path="url(#{clip_id})">
-    <rect x="{x}" y="108" width="{col_w}" height="4" fill="{accent}"/>
+            f"""  <g filter="url(#tr-shadow-{mode})">
+    <rect x="{x}" y="114" width="{col_w}" height="218" rx="18" fill="{card_bg}" stroke="{accent}" stroke-width="1.3"/>
   </g>
-  <rect x="{x + 22}" y="128" width="76" height="22" rx="11" fill="{pill_bg}"{pill_op} stroke="{accent}" stroke-width="0.8"/>
-  <text x="{x + 60}" y="143" text-anchor="middle" fill="{pill_fg}" font-size="11" font-weight="700" font-family="{FONT_SANS}">{len(t_repos)} 个项目</text>
-  <text x="{x + col_w - 22}" y="143" text-anchor="end" fill="{meta_fg}" font-size="12" font-weight="600" font-family="{FONT_MONO}">0{idx + 1}</text>
-  <text x="{x + 22}" y="180" fill="{title_fg}" font-size="18.5" font-weight="700" font-family="{FONT_SANS}">{esc(track['title'])}</text>
-{chr(10).join(lines_svg)}
+  <rect x="{x + 20}" y="134" width="46" height="46" rx="13" fill="url(#{grad_id})"/>
+  <text x="{x + 43}" y="164" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800" font-family="{FONT_MONO}">0{idx + 1}</text>
+  <text x="{x + 78}" y="155" fill="{title_fg}" font-size="18.5" font-weight="800" font-family="{FONT_SANS}">{esc(track['title'])}</text>
+  <rect x="{x + 78}" y="163" width="66" height="19" rx="9.5" fill="{p_bg}"/>
+  <text x="{x + 111}" y="176.5" text-anchor="middle" fill="{p_fg}" font-size="10.5" font-weight="700" font-family="{FONT_SANS}">{len(t_repos)} 个项目</text>
+{chr(10).join(strips_svg)}
 {chr(10).join(chips_svg)}"""
         )
 
-    return f"""<svg width="1200" height="338" viewBox="0 0 1200 338" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-{chr(10).join(clip_defs)}
-  </defs>
-  <rect x="8" y="8" width="1184" height="322" rx="24" fill="{outer_bg}" stroke="{border}" stroke-width="1.5"/>
+    # Bottom proportional capsule navigation strip (PPTX Slide 2 signature!)
+    total = max(len(repos), 1)
+    bar_x = 44
+    bar_y = 354
+    sum_w = 108
+    seg_gap = 10
+    avail_w = 1112 - sum_w - seg_gap * 3  # 974px shared across 3 capsules
+    weights = [max(len(buckets[t["id"]]), 0.65) for t in tracks_ordered]
+    w_sum = sum(weights)
+    seg_widths = [max(190, int(avail_w * (w / w_sum))) for w in weights]
+    diff = avail_w - sum(seg_widths)
+    seg_widths[-1] += diff
 
-  <text x="48" y="56" fill="{title_fg}" font-size="22" font-weight="700" font-family="{FONT_SANS}">开源项目矩阵</text>
-  <text x="48" y="82" fill="{sub_fg}" font-size="13.5" font-family="{FONT_SANS}">按近期代码活跃度自动排序，仅展示当前公开且未归档的仓库。</text>
-  <text x="1152" y="56" text-anchor="end" fill="{meta_fg}" font-size="12.5" font-family="{FONT_SANS}">最近同步：{esc(sync_date)}</text>
+    segs_svg: list[str] = []
+    sx = bar_x
+    for idx, (track, sw) in enumerate(zip(tracks_ordered, seg_widths)):
+        count = len(buckets[track["id"]])
+        label = f"0{idx + 1}  {track['title']} · {count}"
+        segs_svg.append(
+            f'  <rect x="{sx}" y="{bar_y}" width="{sw}" height="32" rx="16" fill="url(#tr-g-{mode}-{idx})"/>'
+            f'\n  <text x="{sx + sw / 2:.1f}" y="{bar_y + 20.5}" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700" font-family="{FONT_SANS}">{esc(label)}</text>'
+        )
+        sx += sw + seg_gap
+
+    segs_svg.append(
+        f'  <rect x="{sx}" y="{bar_y}" width="{sum_w}" height="32" rx="16" fill="{sum_bg}"/>'
+        f'\n  <text x="{sx + sum_w / 2:.1f}" y="{bar_y + 20.5}" text-anchor="middle" fill="{sum_fg}" font-size="12" font-weight="700" font-family="{FONT_SANS}">共 {len(repos)} 个项目</text>'
+    )
+
+    return f"""<svg width="1200" height="410" viewBox="0 0 1200 410" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+{chr(10).join(grad_defs)}
+    <linearGradient id="tr-bar-{mode}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF6594"/>
+      <stop offset="100%" stop-color="#E11D60"/>
+    </linearGradient>
+    <filter id="tr-shadow-{mode}" x="-5%" y="-8%" width="110%" height="124%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#3B1024" flood-opacity="{ '0.32' if dark else '0.08' }"/>
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="1192" height="402" rx="26" fill="{outer_bg}" stroke="{outer_border}" stroke-width="1.5"/>
+
+  <!-- PPTX-style section header -->
+  <rect x="44" y="30" width="7" height="46" rx="3.5" fill="url(#tr-bar-{mode})"/>
+  <text x="64" y="44" fill="{eyebrow_fg}" font-size="12" font-weight="800" letter-spacing="1" font-family="{FONT_SANS}">板块一览</text>
+  <text x="64" y="72" fill="{title_fg}" font-size="25" font-weight="800" font-family="{FONT_SANS}">项目矩阵</text>
+
+  <rect x="976" y="37" width="180" height="32" rx="16" fill="{pill_top_bg}" stroke="{pill_top_border}" stroke-width="1.2"/>
+  <text x="1066" y="57.5" text-anchor="middle" fill="{pill_top_fg}" font-size="12" font-weight="700" font-family="{FONT_SANS}">最近同步：{esc(sync_date)}</text>
+
+  <rect x="44" y="90" width="1112" height="2.2" rx="1.1" fill="{rule_color}" fill-opacity="0.85"/>
 
 {chr(10).join(cards_svg)}
+
+  <!-- Bottom segmented capsule bar -->
+{chr(10).join(segs_svg)}
 </svg>
 """
 
@@ -539,19 +658,21 @@ def render_projects_html(repos: list[dict[str, Any]]) -> str:
 
 
 def render_roadmap_md(repos: list[dict[str, Any]]) -> str:
-    lines = [f"- [ ] **{r['name']}** — {r['roadmap']}" for r in repos]
-    return "\n".join(lines)
+    return "\n".join(f"- [ ] **{r['name']}** — {r['roadmap']}" for r in repos)
 
 
 def render_snakes_md(cfg: dict[str, Any]) -> str:
     members = validate_snake_members(cfg)
     org = cfg["org"]
-    cap = min(int(cfg.get("max_snake_members", HARD_MAX_SNAKE_MEMBERS)), HARD_MAX_SNAKE_MEMBERS)
+    cap = min(
+        int(cfg.get("max_snake_members", HARD_MAX_SNAKE_MEMBERS)),
+        HARD_MAX_SNAKE_MEMBERS,
+    )
     if not members:
         return "_暂未配置要展示的维护者账号。_"
 
     blocks: list[str] = [
-        f"以下动画由定时任务**每日最多生成一次**（当前上限 **{cap}** 人，可在 `profile/config.json` 中按需增减名单），自动适配深 / 浅色主题。"
+        f"每日最多生成一次（上限 **{cap}** 人，在 `profile/config.json` 中增减名单），自动适配深浅色主题。"
     ]
     for user in members:
         if user == members[0] and len(members) == 1:
@@ -596,10 +717,10 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
     sync_date = fmt_date(data.get("fetched_at", ""), short=False)
 
     (PROFILE_DIR / "hero-dark.svg").write_text(
-        render_hero_svg("dark", repos, cfg), encoding="utf-8"
+        render_hero_svg("dark", repos, cfg, sync_date), encoding="utf-8"
     )
     (PROFILE_DIR / "hero-light.svg").write_text(
-        render_hero_svg("light", repos, cfg), encoding="utf-8"
+        render_hero_svg("light", repos, cfg, sync_date), encoding="utf-8"
     )
     (PROFILE_DIR / "tracks-dark.svg").write_text(
         render_tracks_svg("dark", repos, cfg, sync_date), encoding="utf-8"
@@ -615,7 +736,7 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
     readme = replace_block(readme, START_FOOTER, END_FOOTER, render_footer_links(repos, cfg))
     README_PATH.write_text(readme, encoding="utf-8")
 
-    print(f"已更新 {len(repos)} 个公开项目，同步日期：{sync_date}")
+    print(f"已更新 {len(repos)} 个项目，同步日期：{sync_date}")
     for i, r in enumerate(repos, 1):
         print(
             f"  {i}. {r['name']} | ★{r['stars']} | {r['release_tag'] or '无发行版'} | {r['date_full']}"
@@ -623,11 +744,11 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="更新超了么组织主页公开数据与 SVG")
-    parser.add_argument("--fetch", action="store_true", help="调用 1 次 GitHub GraphQL 拉取公开仓库")
+    parser = argparse.ArgumentParser(description="更新超了么组织主页数据与 SVG")
+    parser.add_argument("--fetch", action="store_true", help="调用 1 次 GitHub GraphQL 拉取数据")
     parser.add_argument("--data", type=Path, help="读取本地 JSON 快照文件")
     parser.add_argument("--save", type=Path, help="将 --fetch 拉取的快照写入文件")
-    parser.add_argument("--list-snakes", action="store_true", help="输出受上限控制的维护者贪吃蛇名单（GitHub Actions output 格式）")
+    parser.add_argument("--list-snakes", action="store_true", help="输出受上限控制的维护者贪吃蛇名单")
     args = parser.parse_args()
 
     cfg = load_config()
