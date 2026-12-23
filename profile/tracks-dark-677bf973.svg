@@ -1,0 +1,126 @@
+<svg width="1200" height="664" viewBox="0 0 1200 664" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="ov-grid-dark" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <clipPath id="ov-frame-dark">
+      <rect x="4" y="4" width="1192" height="656" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#ov-frame-dark)">
+    <rect x="4" y="4" width="1192" height="656" fill="#0E1116"/>
+    <rect x="4" y="4" width="1192" height="656" fill="url(#ov-grid-dark)"/>
+    <text
+      x="1102"
+      y="206"
+      text-anchor="middle"
+      fill="#F472A0"
+      fill-opacity="0.045"
+      font-size="250"
+      font-weight="900"
+      font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    >抄</text>
+  </g>
+  <rect x="4" y="4" width="1192" height="656" rx="18" stroke="#28303B" stroke-width="1.2"/>
+
+  <!-- Section header -->
+  <circle cx="52" cy="40" r="3.5" fill="#F472A0"/>
+  <text x="63" y="44" fill="#F472A0" font-size="12" font-weight="700" letter-spacing="0.8" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">01 / 项目一览</text>
+  <text x="48" y="80" fill="#F3F6FA" font-size="28" font-weight="800" letter-spacing="-0.4" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">每个项目，解决一个具体麻烦。</text>
+  <text x="1152" y="80" text-anchor="end" fill="#7D8794" font-size="12.5" font-weight="600" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">共 5 个项目 · 按活跃排序</text>
+  <line x1="48" y1="98" x2="1152" y2="98" stroke="#28303B" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <text x="72" y="124" fill="#7D8794" font-size="11.5" font-weight="700" letter-spacing="0.6" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">项目</text>
+  <text x="358" y="124" fill="#7D8794" font-size="11.5" font-weight="700" letter-spacing="0.6" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">解决什么问题</text>
+  <text x="668" y="124" fill="#7D8794" font-size="11.5" font-weight="700" letter-spacing="0.6" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">它是干嘛的</text>
+  <text x="1130" y="124" text-anchor="end" fill="#7D8794" font-size="11.5" font-weight="700" letter-spacing="0.6" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">版本 / 动态</text>
+
+  <rect x="48" y="140" width="1104" height="88" rx="12" fill="#161B22" stroke="#2B333E" stroke-width="1"/>
+  <rect x="48" y="158" width="4" height="52" rx="2" fill="#F472A0"/>
+
+  <text x="72" y="176" fill="#F472A0" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">01</text>
+  <text x="98" y="177" fill="#F3F6FA" font-size="16" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">PM-Book</text>
+  <text x="72" y="201" fill="#7D8794" font-size="12.5" font-weight="500" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">项目管理本地工作台</text>
+
+  <line x1="336" y1="158" x2="336" y2="210" stroke="#252C36" stroke-width="1"/>
+  <text x="358" y="189" fill="#F3F6FA" font-size="13.5" font-weight="600" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">多项目合同、需求、会议、工时散落各处</text>
+
+  <line x1="646" y1="158" x2="646" y2="210" stroke="#252C36" stroke-width="1"/>
+  <text x="668" y="178" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">本地工作台统一管模块树、任务推进、</text>
+  <text x="668" y="200" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">工时去重统计与自由报告，免云端依赖。</text>
+
+  <line x1="998" y1="158" x2="998" y2="210" stroke="#252C36" stroke-width="1"/>
+  <rect x="1071" y="162" width="59" height="22" rx="5" fill="#3A1C2A"/>
+  <text x="1100.5" y="177" text-anchor="middle" fill="#F9A8C6" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">v1.1.0</text>
+  <text x="1130" y="203" text-anchor="end" fill="#7D8794" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">★ 5 · 12-21</text>
+  <rect x="48" y="240" width="1104" height="88" rx="12" fill="#161B22" stroke="#2B333E" stroke-width="1"/>
+  <rect x="48" y="258" width="4" height="52" rx="2" fill="#60A5FA"/>
+
+  <text x="72" y="276" fill="#60A5FA" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">02</text>
+  <text x="98" y="277" fill="#F3F6FA" font-size="16" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">quick_look_fast</text>
+  <text x="72" y="301" fill="#7D8794" font-size="12.5" font-weight="500" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">跨平台空格快速预览</text>
+
+  <line x1="336" y1="258" x2="336" y2="310" stroke="#252C36" stroke-width="1"/>
+  <text x="358" y="289" fill="#F3F6FA" font-size="13.5" font-weight="600" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">看个文件还得开对应大软件，太慢太打断</text>
+
+  <line x1="646" y1="258" x2="646" y2="310" stroke="#252C36" stroke-width="1"/>
+  <text x="668" y="278" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">选中按空格秒看内容、再按收起，支持拖放，</text>
+  <text x="668" y="300" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Windows / macOS / Linux 离线通用。</text>
+
+  <line x1="998" y1="258" x2="998" y2="310" stroke="#252C36" stroke-width="1"/>
+  <rect x="1071" y="262" width="59" height="22" rx="5" fill="#152B46"/>
+  <text x="1100.5" y="277" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">v1.3.1</text>
+  <text x="1130" y="303" text-anchor="end" fill="#7D8794" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">12-20</text>
+  <rect x="48" y="340" width="1104" height="88" rx="12" fill="#161B22" stroke="#2B333E" stroke-width="1"/>
+  <rect x="48" y="358" width="4" height="52" rx="2" fill="#4ADE80"/>
+
+  <text x="72" y="376" fill="#4ADE80" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">03</text>
+  <text x="98" y="377" fill="#F3F6FA" font-size="16" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">Eyes-on-me</text>
+  <text x="72" y="401" fill="#7D8794" font-size="12.5" font-weight="500" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">桌面活动记录与复盘</text>
+
+  <line x1="336" y1="358" x2="336" y2="410" stroke="#252C36" stroke-width="1"/>
+  <text x="358" y="389" fill="#F3F6FA" font-size="13.5" font-weight="600" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">以为一直在工作，一抬头三小时不知花哪了</text>
+
+  <line x1="646" y1="358" x2="646" y2="410" stroke="#252C36" stroke-width="1"/>
+  <text x="668" y="378" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">记录应用、窗口与网页轨迹，支持时间线</text>
+  <text x="668" y="400" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">回放、应用分析、日报与 OCR 记忆检索。</text>
+
+  <line x1="998" y1="358" x2="998" y2="410" stroke="#252C36" stroke-width="1"/>
+  <text x="1130" y="388" text-anchor="end" fill="#7D8794" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">11-10</text>
+  <rect x="48" y="440" width="1104" height="88" rx="12" fill="#161B22" stroke="#2B333E" stroke-width="1"/>
+  <rect x="48" y="458" width="4" height="52" rx="2" fill="#FFB04D"/>
+
+  <text x="72" y="476" fill="#FFB04D" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">04</text>
+  <text x="98" y="477" fill="#F3F6FA" font-size="16" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">ClipCascade_go</text>
+  <text x="72" y="501" fill="#7D8794" font-size="12.5" font-weight="500" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">跨设备剪贴板同步</text>
+
+  <line x1="336" y1="458" x2="336" y2="510" stroke="#252C36" stroke-width="1"/>
+  <text x="358" y="489" fill="#F3F6FA" font-size="13.5" font-weight="600" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">电脑手机传文字、截图、文件老要找中转</text>
+
+  <line x1="646" y1="458" x2="646" y2="510" stroke="#252C36" stroke-width="1"/>
+  <text x="668" y="478" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">复制即同步到各设备，支持分层文件传输、</text>
+  <text x="668" y="500" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">双通道传输、端到端加密与自部署。</text>
+
+  <line x1="998" y1="458" x2="998" y2="510" stroke="#252C36" stroke-width="1"/>
+  <rect x="1086" y="462" width="44" height="22" rx="5" fill="#3A2611"/>
+  <text x="1108.0" y="477" text-anchor="middle" fill="#FCD38D" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">v2.9</text>
+  <text x="1130" y="503" text-anchor="end" fill="#7D8794" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">★ 1 · 11-10</text>
+  <rect x="48" y="540" width="1104" height="88" rx="12" fill="#161B22" stroke="#2B333E" stroke-width="1"/>
+  <rect x="48" y="558" width="4" height="52" rx="2" fill="#A78BFA"/>
+
+  <text x="72" y="576" fill="#A78BFA" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">05</text>
+  <text x="98" y="577" fill="#F3F6FA" font-size="16" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">Text Frame Inspector</text>
+  <text x="72" y="601" fill="#7D8794" font-size="12.5" font-weight="500" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Illustrator 文本框审查插件</text>
+
+  <line x1="336" y1="558" x2="336" y2="610" stroke="#252C36" stroke-width="1"/>
+  <text x="358" y="589" fill="#F3F6FA" font-size="13.5" font-weight="600" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">设计稿交付前容易漏占位字、空框或隐藏文本</text>
+
+  <line x1="646" y1="558" x2="646" y2="610" stroke="#252C36" stroke-width="1"/>
+  <text x="668" y="578" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">一键扫全稿异常文本框，画板临时框高亮</text>
+  <text x="668" y="600" fill="#9DA7B4" font-size="13" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">定位并跳转，减少印刷与导出交付翻车。</text>
+
+  <line x1="998" y1="558" x2="998" y2="610" stroke="#252C36" stroke-width="1"/>
+  <text x="1130" y="588" text-anchor="end" fill="#7D8794" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">11-06</text>
+</svg>

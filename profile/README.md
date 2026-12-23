@@ -1,15 +1,15 @@
 <!-- AUTO-HERO:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-c1e01639.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./hero-light-9cbea303.svg" />
-    <img alt="抄了么" src="./hero-light-9cbea303.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-7d180214.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./hero-light-02367a82.svg" />
+    <img alt="抄了么" src="./hero-light-02367a82.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-HERO:END -->
 
 <p align="center">
-  <a href="#项目矩阵">项目矩阵</a> &nbsp;·&nbsp;
+  <a href="#项目一览">项目一览</a> &nbsp;·&nbsp;
   <a href="#项目">项目</a> &nbsp;·&nbsp;
   <a href="#开发计划">开发计划</a> &nbsp;·&nbsp;
   <a href="#维护者贡献">维护者贡献</a> &nbsp;·&nbsp;
@@ -19,14 +19,14 @@
 
 ---
 
-## 项目矩阵
+## 项目一览
 
 <!-- AUTO-TRACKS:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-93a5c84d.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-0148cb7b.svg" />
-    <img alt="抄了么项目矩阵" src="./tracks-light-0148cb7b.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-677bf973.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-c582c4ff.svg" />
+    <img alt="抄了么项目一览" src="./tracks-light-c582c4ff.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-TRACKS:END -->
@@ -35,52 +35,14 @@
 
 ## 项目
 
-按**近期活跃度**排列，数据每日最多自动更新一次。
-
 <!-- AUTO-PROJECTS:START -->
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Chaoleme-Studio/PM-Book"><strong>PM-Book</strong></a><br />
-      <sub>本地优先 · 项目管理指挥台</sub>
-      <p>面向项目经理与管理者的本地工作台，覆盖合同与多级功能模块树、需求任务、周期会议、工时去重统计与自由报告。</p>
-      <p><code>Electron</code> <code>Vue 3</code> <code>TypeScript</code> <code>SQLite</code></p>
-      <p><sub><a href="https://github.com/Chaoleme-Studio/PM-Book/stargazers">⭐ 5</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/PM-Book/forks">🍴 1</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/PM-Book/releases/tag/v1.1.0">📦 v1.1.0</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/PM-Book/commits">🕒 2026-12-21</a></sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Chaoleme-Studio/quick_look_fast"><strong>quick_look_fast</strong></a><br />
-      <sub>离线优先 · 跨平台空格预览</sub>
-      <p>选中文件或文件夹按空格即看、再按收起，支持拖放预览，面向 Windows / macOS / Linux 的跨平台快速预览工具。</p>
-      <p><code>Electron</code> <code>TypeScript</code> <code>Swift</code> <code>C#</code></p>
-      <p><sub><a href="https://github.com/Chaoleme-Studio/quick_look_fast/stargazers">⭐ 0</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/quick_look_fast/releases/tag/v1.3.1">📦 v1.3.1</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/quick_look_fast/commits">🕒 2026-12-20</a></sub></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Chaoleme-Studio/Eyes-on-me"><strong>Eyes-on-me</strong></a><br />
-      <sub>自我复盘 · 求视奸桌面分析</sub>
-      <p>采集前台应用、窗口与浏览器活动轨迹并持续落库，提供时间线回放、应用版图、日报生成、OCR 记忆检索与远程暂停控制。</p>
-      <p><code>Rust</code> <code>Vue 3</code> <code>TypeScript</code> <code>SQLite</code></p>
-      <p><sub><a href="https://github.com/Chaoleme-Studio/Eyes-on-me/stargazers">⭐ 0</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/Eyes-on-me/commits">🕒 2026-11-10</a></sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Chaoleme-Studio/ClipCascade_go"><strong>ClipCascade_go</strong></a><br />
-      <sub>跨端同步 · Go 重制剪贴板</sub>
-      <p>跨平台跨设备剪贴板同步工具，支持文本、图片与分层文件传输、STOMP + P2P 双通道、端到端加密、局域网发现与 Android 保活。</p>
-      <p><code>Go</code> <code>Kotlin</code> <code>Docker</code> <code>Web</code></p>
-      <p><sub><a href="https://github.com/Chaoleme-Studio/ClipCascade_go/stargazers">⭐ 1</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/ClipCascade_go/releases/tag/v2.9">📦 v2.9</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/ClipCascade_go/commits">🕒 2026-11-10</a></sub></p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <a href="https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector"><strong>adobe-illustrator-text-frame-inspector</strong></a><br />
-      <sub>设计交付 · Illustrator 文本框审查插件</sub>
-      <p>在印刷、导出与交付前扫描文档中的所有文本框，自动识别中英文占位文案、空框、极小字号、隐藏图层、全透明及画板外对象，并在画板上绘制临时定位框一键跳转。</p>
-      <p><code>JavaScript</code> <code>Adobe CEP</code> <code>AI 插件</code></p>
-      <p><sub><a href="https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector/stargazers">⭐ 0</a> &nbsp;·&nbsp; <a href="https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector/commits">🕒 2026-11-06</a></sub></p>
-    </td>
-  </tr>
-</table>
+| 项目 | 解决什么问题 | 技术栈 | 动态 |
+| --- | --- | --- | --- |
+| [**PM-Book**](https://github.com/Chaoleme-Studio/PM-Book)<br /><sub>项目管理本地工作台</sub> | 多项目合同、需求、会议、工时散落各处 | `Electron` `Vue 3` `TypeScript` | [⭐ 5](https://github.com/Chaoleme-Studio/PM-Book/stargazers) · [v1.1.0](https://github.com/Chaoleme-Studio/PM-Book/releases/tag/v1.1.0) · [2026-12-21](https://github.com/Chaoleme-Studio/PM-Book/commits) |
+| [**quick_look_fast**](https://github.com/Chaoleme-Studio/quick_look_fast)<br /><sub>跨平台空格快速预览</sub> | 看个文件还得开对应大软件，太慢太打断 | `Electron` `TypeScript` `Swift` | [⭐ 0](https://github.com/Chaoleme-Studio/quick_look_fast/stargazers) · [v1.3.1](https://github.com/Chaoleme-Studio/quick_look_fast/releases/tag/v1.3.1) · [2026-12-20](https://github.com/Chaoleme-Studio/quick_look_fast/commits) |
+| [**Eyes-on-me**](https://github.com/Chaoleme-Studio/Eyes-on-me)<br /><sub>桌面活动记录与复盘</sub> | 以为一直在工作，一抬头三小时不知花哪了 | `Rust` `Vue 3` `TypeScript` | [⭐ 0](https://github.com/Chaoleme-Studio/Eyes-on-me/stargazers) · [2026-11-10](https://github.com/Chaoleme-Studio/Eyes-on-me/commits) |
+| [**ClipCascade_go**](https://github.com/Chaoleme-Studio/ClipCascade_go)<br /><sub>跨设备剪贴板同步</sub> | 电脑手机传文字、截图、文件老要找中转 | `Go` `Kotlin` `Docker` | [⭐ 1](https://github.com/Chaoleme-Studio/ClipCascade_go/stargazers) · [v2.9](https://github.com/Chaoleme-Studio/ClipCascade_go/releases/tag/v2.9) · [2026-11-10](https://github.com/Chaoleme-Studio/ClipCascade_go/commits) |
+| [**adobe-illustrator-text-frame-inspector**](https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector)<br /><sub>Illustrator 文本框审查插件</sub> | 设计稿交付前容易漏占位字、空框或隐藏文本 | `JavaScript` `Adobe CEP` `AI 插件` | [⭐ 0](https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector/stargazers) · [2026-11-06](https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector/commits) |
 <!-- AUTO-PROJECTS:END -->
 
 ---
@@ -100,8 +62,6 @@
 ## 维护者贡献
 
 <!-- AUTO-SNAKES:START -->
-每日最多生成一次（上限 **4** 人，在 `profile/config.json` 中增减名单），自动适配深浅色主题。
-
 <p align="center">
   <sub>维护者：<a href="https://github.com/NOBB2333">@NOBB2333</a></sub><br />
   <picture>
