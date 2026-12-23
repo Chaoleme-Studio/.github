@@ -15,6 +15,7 @@ Safety guarantees:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -74,6 +75,10 @@ query($org: String!) {
 }
 """
 
+START_HERO = "<!-- AUTO-HERO:START -->"
+END_HERO = "<!-- AUTO-HERO:END -->"
+START_TRACKS = "<!-- AUTO-TRACKS:START -->"
+END_TRACKS = "<!-- AUTO-TRACKS:END -->"
 START_PROJECTS = "<!-- AUTO-PROJECTS:START -->"
 END_PROJECTS = "<!-- AUTO-PROJECTS:END -->"
 START_ROADMAP = "<!-- AUTO-ROADMAP:START -->"
@@ -712,6 +717,23 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
     return pattern.sub(replacement, content, count=1)
 
 
+def svg_version_url(filename: str) -> str:
+    digest = hashlib.sha256((PROFILE_DIR / filename).read_bytes()).hexdigest()[:8]
+    return f"./{filename}?v={digest}"
+
+
+def render_picture_block(dark_file: str, light_file: str, alt: str) -> str:
+    dark_url = svg_version_url(dark_file)
+    light_url = svg_version_url(light_file)
+    return f"""<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="{esc(dark_url)}" />
+    <source media="(prefers-color-scheme: light)" srcset="{esc(light_url)}" />
+    <img alt="{esc(alt)}" src="{esc(light_url)}" width="100%" />
+  </picture>
+</p>"""
+
+
 def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
     repos = normalize_repos(data, cfg)
     sync_date = fmt_date(data.get("fetched_at", ""), short=False)
@@ -730,10 +752,29 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
     )
 
     readme = README_PATH.read_text(encoding="utf-8")
+    readme = replace_block(
+        readme,
+        START_HERO,
+        END_HERO,
+        render_picture_block("hero-dark.svg", "hero-light.svg", "超了么工作室"),
+    )
+    readme = replace_block(
+        readme,
+        START_TRACKS,
+        END_TRACKS,
+        render_picture_block("tracks-dark.svg", "tracks-light.svg", "超了么项目矩阵"),
+    )
     readme = replace_block(readme, START_PROJECTS, END_PROJECTS, render_projects_html(repos))
     readme = replace_block(readme, START_ROADMAP, END_ROADMAP, render_roadmap_md(repos))
     readme = replace_block(readme, START_SNAKES, END_SNAKES, render_snakes_md(cfg))
     readme = replace_block(readme, START_FOOTER, END_FOOTER, render_footer_links(repos, cfg))
+    if (PROFILE_DIR / "signature.svg").exists():
+        sig_url = svg_version_url("signature.svg")
+        readme = re.sub(
+            r'\./signature\.svg(?:\?v=[0-9a-f]+)?',
+            sig_url,
+            readme,
+        )
     README_PATH.write_text(readme, encoding="utf-8")
 
     print(f"已更新 {len(repos)} 个项目，同步日期：{sync_date}")
