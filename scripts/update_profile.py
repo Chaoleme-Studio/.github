@@ -717,14 +717,29 @@ def replace_block(content: str, start: str, end: str, body: str) -> str:
     return pattern.sub(replacement, content, count=1)
 
 
-def svg_version_url(filename: str) -> str:
-    digest = hashlib.sha256((PROFILE_DIR / filename).read_bytes()).hexdigest()[:8]
-    return f"./{filename}?v={digest}"
+def write_hashed_svg(prefix: str, content: str) -> str:
+    """Write `<prefix>-<sha8>.svg` and remove stale files with the same prefix.
+
+    GitHub strips query strings (`?v=...`) from relative `<picture>` URLs and
+    serves raw SVGs with `Cache-Control: max-age=300`, so content-hashed
+    filenames ensure updates appear immediately in both CDN and browsers.
+    """
+    encoded = content.encode("utf-8")
+    digest = hashlib.sha256(encoded).hexdigest()[:8]
+    filename = f"{prefix}-{digest}.svg"
+    target = PROFILE_DIR / filename
+    for old in PROFILE_DIR.glob(f"{prefix}-*.svg"):
+        if old.name != filename:
+            old.unlink()
+    unhashed = PROFILE_DIR / f"{prefix}.svg"
+    if unhashed.exists():
+        unhashed.unlink()
+    if not target.exists() or target.read_bytes() != encoded:
+        target.write_bytes(encoded)
+    return f"./{filename}"
 
 
-def render_picture_block(dark_file: str, light_file: str, alt: str) -> str:
-    dark_url = svg_version_url(dark_file)
-    light_url = svg_version_url(light_file)
+def render_picture_block(dark_url: str, light_url: str, alt: str) -> str:
     return f"""<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="{esc(dark_url)}" />
@@ -738,43 +753,45 @@ def update_outputs(data: dict[str, Any], cfg: dict[str, Any]) -> None:
     repos = normalize_repos(data, cfg)
     sync_date = fmt_date(data.get("fetched_at", ""), short=False)
 
-    (PROFILE_DIR / "hero-dark.svg").write_text(
-        render_hero_svg("dark", repos, cfg, sync_date), encoding="utf-8"
-    )
-    (PROFILE_DIR / "hero-light.svg").write_text(
-        render_hero_svg("light", repos, cfg, sync_date), encoding="utf-8"
-    )
-    (PROFILE_DIR / "tracks-dark.svg").write_text(
-        render_tracks_svg("dark", repos, cfg, sync_date), encoding="utf-8"
-    )
-    (PROFILE_DIR / "tracks-light.svg").write_text(
-        render_tracks_svg("light", repos, cfg, sync_date), encoding="utf-8"
-    )
+    hero_dark_url = write_hashed_svg("hero-dark", render_hero_svg("dark", repos, cfg, sync_date))
+    hero_light_url = write_hashed_svg("hero-light", render_hero_svg("light", repos, cfg, sync_date))
+    tracks_dark_url = write_hashed_svg("tracks-dark", render_tracks_svg("dark", repos, cfg, sync_date))
+    tracks_light_url = write_hashed_svg("tracks-light", render_tracks_svg("light", repos, cfg, sync_date))
 
     readme = README_PATH.read_text(encoding="utf-8")
     readme = replace_block(
         readme,
         START_HERO,
         END_HERO,
-        render_picture_block("hero-dark.svg", "hero-light.svg", "超了么工作室"),
+        render_picture_block(hero_dark_url, hero_light_url, "超了么工作室"),
     )
     readme = replace_block(
         readme,
         START_TRACKS,
         END_TRACKS,
-        render_picture_block("tracks-dark.svg", "tracks-light.svg", "超了么项目矩阵"),
+        render_picture_block(tracks_dark_url, tracks_light_url, "超了么项目矩阵"),
     )
     readme = replace_block(readme, START_PROJECTS, END_PROJECTS, render_projects_html(repos))
     readme = replace_block(readme, START_ROADMAP, END_ROADMAP, render_roadmap_md(repos))
     readme = replace_block(readme, START_SNAKES, END_SNAKES, render_snakes_md(cfg))
     readme = replace_block(readme, START_FOOTER, END_FOOTER, render_footer_links(repos, cfg))
     if (PROFILE_DIR / "signature.svg").exists():
-        sig_url = svg_version_url("signature.svg")
+        sig_content = (PROFILE_DIR / "signature.svg").read_text(encoding="utf-8")
+        sig_url = write_hashed_svg("signature", sig_content)
         readme = re.sub(
-            r'\./signature\.svg(?:\?v=[0-9a-f]+)?',
+            r'\./signature(?:-[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?',
             sig_url,
             readme,
         )
+    else:
+        existing_sigs = sorted(PROFILE_DIR.glob("signature-*.svg"))
+        if existing_sigs:
+            sig_url = f"./{existing_sigs[0].name}"
+            readme = re.sub(
+                r'\./signature(?:-[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?',
+                sig_url,
+                readme,
+            )
     README_PATH.write_text(readme, encoding="utf-8")
 
     print(f"已更新 {len(repos)} 个项目，同步日期：{sync_date}")

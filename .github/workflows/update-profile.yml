@@ -80,14 +80,14 @@ jobs:
       - name: 仅在内容有变化时提交到主分支
         if: steps.cooldown.outputs.run == 'true'
         run: |
-          if git diff --quiet profile/; then
-            echo "公开项目数据与 SVG 无变化，跳过提交。"
+          if [ -z "$(git status --porcelain profile/)" ]; then
+            echo "项目数据与 SVG 无变化，跳过提交。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/README.md profile/hero-dark.svg profile/hero-light.svg profile/tracks-dark.svg profile/tracks-light.svg
-          git commit -m "chore(profile): 更新公开项目数据 [skip ci]"
+          git add -A profile/
+          git commit -m "chore(profile): 更新项目数据 [skip ci]"
           git push origin main
 
       # 顺序生成贪吃蛇（最多 4 人），避免并发请求

@@ -1,9 +1,9 @@
 <!-- AUTO-HERO:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark.svg?v=d568a940" />
-    <source media="(prefers-color-scheme: light)" srcset="./hero-light.svg?v=0e6d2234" />
-    <img alt="超了么工作室" src="./hero-light.svg?v=0e6d2234" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-d568a940.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./hero-light-0e6d2234.svg" />
+    <img alt="超了么工作室" src="./hero-light-0e6d2234.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-HERO:END -->
@@ -23,9 +23,9 @@
 <!-- AUTO-TRACKS:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark.svg?v=b92892cb" />
-    <source media="(prefers-color-scheme: light)" srcset="./tracks-light.svg?v=b6b85a51" />
-    <img alt="超了么项目矩阵" src="./tracks-light.svg?v=b6b85a51" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-b92892cb.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-b6b85a51.svg" />
+    <img alt="超了么项目矩阵" src="./tracks-light-b6b85a51.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-TRACKS:END -->
@@ -129,5 +129,5 @@
 </p>
 
 <p align="right">
-  <img src="./signature.svg?v=bbf23f11" alt="超了么" width="180" />
+  <img src="./signature-bbf23f11.svg" alt="超了么" width="180" />
 </p>
