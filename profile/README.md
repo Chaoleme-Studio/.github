@@ -1,9 +1,9 @@
 <!-- AUTO-HERO:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-d6041930.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./hero-light-77ed0681.svg" />
-    <img alt="抄了么" src="./hero-light-77ed0681.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-70aaf005.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./hero-light-3a8d6123.svg" />
+    <img alt="抄了么" src="./hero-light-3a8d6123.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-HERO:END -->
@@ -24,9 +24,9 @@
 <!-- AUTO-TRACKS:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-90215ed9.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-a7904626.svg" />
-    <img alt="抄了么项目一览" src="./tracks-light-a7904626.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-4708691f.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-0204e267.svg" />
+    <img alt="抄了么项目一览" src="./tracks-light-0204e267.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-TRACKS:END -->
@@ -40,7 +40,7 @@
 | --- | --- | --- | --- |
 | [**quick_look_fast**](https://github.com/Chaoleme-Studio/quick_look_fast)<br /><sub>跨平台空格快速预览</sub> | 看个文件还得开对应大软件，太慢太打断 | `Electron` `TypeScript` `Swift` | [⭐ 0](https://github.com/Chaoleme-Studio/quick_look_fast/stargazers) · [v1.3.1](https://github.com/Chaoleme-Studio/quick_look_fast/releases/tag/v1.3.1) · [2026-12-23](https://github.com/Chaoleme-Studio/quick_look_fast/commits) |
 | [**Eyes-on-me**](https://github.com/Chaoleme-Studio/Eyes-on-me)<br /><sub>桌面活动记录与复盘</sub> | 以为一直在工作，一抬头三小时不知花哪了 | `Rust` `Vue 3` `TypeScript` | [⭐ 0](https://github.com/Chaoleme-Studio/Eyes-on-me/stargazers) · [v2.1.1](https://github.com/Chaoleme-Studio/Eyes-on-me/releases/tag/v2.1.1) · [2026-12-23](https://github.com/Chaoleme-Studio/Eyes-on-me/commits) |
-| [**PM-Book**](https://github.com/Chaoleme-Studio/PM-Book)<br /><sub>项目管理本地工作台</sub> | 多项目合同、需求、会议、工时散落各处 | `Electron` `Vue 3` `TypeScript` | [⭐ 5](https://github.com/Chaoleme-Studio/PM-Book/stargazers) · [v1.1.0](https://github.com/Chaoleme-Studio/PM-Book/releases/tag/v1.1.0) · [2026-12-21](https://github.com/Chaoleme-Studio/PM-Book/commits) |
+| [**PM-Book**](https://github.com/Chaoleme-Studio/PM-Book)<br /><sub>项目管理本地工作台</sub> | 多项目合同、需求、会议、工时散落各处 | `Electron` `Vue 3` `TypeScript` | [⭐ 6](https://github.com/Chaoleme-Studio/PM-Book/stargazers) · [v1.1.0](https://github.com/Chaoleme-Studio/PM-Book/releases/tag/v1.1.0) · [2026-12-21](https://github.com/Chaoleme-Studio/PM-Book/commits) |
 | [**ClipCascade_go**](https://github.com/Chaoleme-Studio/ClipCascade_go)<br /><sub>跨设备剪贴板同步</sub> | 电脑手机传文字、截图、文件老要找中转 | `Go` `Kotlin` `Docker` | [⭐ 1](https://github.com/Chaoleme-Studio/ClipCascade_go/stargazers) · [v2.9](https://github.com/Chaoleme-Studio/ClipCascade_go/releases/tag/v2.9) · [2026-11-10](https://github.com/Chaoleme-Studio/ClipCascade_go/commits) |
 | [**adobe-illustrator-text-frame-inspector**](https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector)<br /><sub>Illustrator 文本框审查插件</sub> | 设计稿交付前容易漏占位字、空框或隐藏文本 | `JavaScript` `Adobe CEP` `AI 插件` | [⭐ 0](https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector/stargazers) · [2026-11-06](https://github.com/Chaoleme-Studio/adobe-illustrator-text-frame-inspector/commits) |
 <!-- AUTO-PROJECTS:END -->
