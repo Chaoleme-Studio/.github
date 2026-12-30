@@ -60,7 +60,7 @@
   <text x="48" y="343" fill="#5A6577" font-size="15.5" font-weight="400" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">从真实工作流里找麻烦，做成克制、好用、信得过的工具。</text>
 
   <rect x="48" y="366" width="154" height="38" rx="6" fill="#C83E6B"/>
-  <text x="125" y="390" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">共 5 个项目</text>
+  <text x="125" y="390" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">共 6 个项目</text>
 
   <rect x="214" y="366" width="168" height="38" rx="6" fill="#FFFFFF" stroke="#E1E6EE" stroke-width="1"/>
   <text x="298" y="390" text-anchor="middle" fill="#18212F" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', sans-serif">www.chaoleme.cn ↗</text>
@@ -81,7 +81,7 @@
 
   <rect x="736" y="218" width="394" height="42" rx="8" fill="#F8FAFC" stroke="#E8EDF3" stroke-width="1"/>
   <rect x="736" y="226" width="3.5" height="26" rx="1.75" fill="#C83E6B"/>
-  <text x="752" y="244" fill="#C83E6B" font-size="14" font-weight="800" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">5 个项目</text>
+  <text x="752" y="244" fill="#C83E6B" font-size="14" font-weight="800" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">6 个项目</text>
   <text x="1114" y="244" text-anchor="end" fill="#5A6577" font-size="12" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">按近期活跃排列</text>
 
   <rect x="736" y="268" width="394" height="42" rx="8" fill="#F8FAFC" stroke="#E8EDF3" stroke-width="1"/>
@@ -91,7 +91,7 @@
 
   <rect x="736" y="318" width="394" height="42" rx="8" fill="#F8FAFC" stroke="#E8EDF3" stroke-width="1"/>
   <rect x="736" y="326" width="3.5" height="26" rx="1.75" fill="#D97706"/>
-  <text x="752" y="344" fill="#D97706" font-size="14" font-weight="800" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">8 颗星标</text>
+  <text x="752" y="344" fill="#D97706" font-size="14" font-weight="800" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">9 颗星标</text>
   <text x="1114" y="344" text-anchor="end" fill="#5A6577" font-size="12" font-family="Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">Eyes-on-me · 12-27</text>
 
   <rect x="714" y="394" width="28" height="4" rx="2" fill="#C83E6B"/>
