@@ -1,9 +1,9 @@
 <!-- AUTO-HERO:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-a8cbe278.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./hero-light-dfe816f8.svg" />
-    <img alt="抄了么" src="./hero-light-dfe816f8.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./hero-dark-08293f91.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./hero-light-7625150c.svg" />
+    <img alt="抄了么" src="./hero-light-7625150c.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-HERO:END -->
@@ -24,9 +24,9 @@
 <!-- AUTO-TRACKS:START -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-1e57ab22.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-78d3222a.svg" />
-    <img alt="抄了么项目一览" src="./tracks-light-78d3222a.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./tracks-dark-74ae4bcf.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./tracks-light-f59d9075.svg" />
+    <img alt="抄了么项目一览" src="./tracks-light-f59d9075.svg" width="100%" />
   </picture>
 </p>
 <!-- AUTO-TRACKS:END -->
@@ -38,7 +38,7 @@
 <!-- AUTO-PROJECTS:START -->
 | 项目 | 解决什么问题 | 技术栈 | 动态 |
 | --- | --- | --- | --- |
-| [**Eyes-on-me**](https://github.com/Chaoleme-Studio/Eyes-on-me)<br /><sub>桌面活动记录与复盘</sub> | 以为一直在工作，一抬头三小时不知花哪了 | `Rust` `Vue 3` `TypeScript` | [⭐ 0](https://github.com/Chaoleme-Studio/Eyes-on-me/stargazers) · [v2.1.1](https://github.com/Chaoleme-Studio/Eyes-on-me/releases/tag/v2.1.1) · [2026-12-30](https://github.com/Chaoleme-Studio/Eyes-on-me/commits) |
+| [**Eyes-on-me**](https://github.com/Chaoleme-Studio/Eyes-on-me)<br /><sub>桌面活动记录与复盘</sub> | 以为一直在工作，一抬头三小时不知花哪了 | `Rust` `Vue 3` `TypeScript` | [⭐ 1](https://github.com/Chaoleme-Studio/Eyes-on-me/stargazers) · [v2.1.1](https://github.com/Chaoleme-Studio/Eyes-on-me/releases/tag/v2.1.1) · [2026-12-30](https://github.com/Chaoleme-Studio/Eyes-on-me/commits) |
 | [**Chaoleme_Studio_Homepage**](https://github.com/Chaoleme-Studio/Chaoleme_Studio_Homepage)<br /><sub>实用工具</sub> | 减少重复折腾，把事一次做顺 | `Vue` | [⭐ 0](https://github.com/Chaoleme-Studio/Chaoleme_Studio_Homepage/stargazers) · [2026-12-27](https://github.com/Chaoleme-Studio/Chaoleme_Studio_Homepage/commits) |
 | [**ClipCascade_go**](https://github.com/Chaoleme-Studio/ClipCascade_go)<br /><sub>跨设备剪贴板同步</sub> | 电脑手机传文字、截图、文件老要找中转 | `Go` `Kotlin` `Docker` | [⭐ 1](https://github.com/Chaoleme-Studio/ClipCascade_go/stargazers) · [v2.10](https://github.com/Chaoleme-Studio/ClipCascade_go/releases/tag/v2.10) · [2026-12-27](https://github.com/Chaoleme-Studio/ClipCascade_go/commits) |
 | [**quick_look_fast**](https://github.com/Chaoleme-Studio/quick_look_fast)<br /><sub>跨平台空格快速预览</sub> | 看个文件还得开对应大软件，太慢太打断 | `Electron` `TypeScript` `Swift` | [⭐ 0](https://github.com/Chaoleme-Studio/quick_look_fast/stargazers) · [v1.3.1](https://github.com/Chaoleme-Studio/quick_look_fast/releases/tag/v1.3.1) · [2026-12-23](https://github.com/Chaoleme-Studio/quick_look_fast/commits) |
